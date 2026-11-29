@@ -18,8 +18,31 @@ async function openNodeLocking(page: Page): Promise<void> {
     await tree.click();
     await expect(page.getByRole("menuitem", { name: "Node locking…" })).toBeEnabled();
   }).toPass({ timeout: 25_000 });
+  await expectMenuItemOnTop(page, "Node locking…");
   await page.getByRole("menuitem", { name: "Node locking…" }).click();
   await expect(page.getByRole("dialog", { name: "Node locking" })).toBeVisible();
+}
+
+/**
+ * The dropdown must be painted on top where a user can see and hit it.
+ * Playwright's click scrolls clipped ancestors into view, so a menu clipped by
+ * the menu bar would still "click" without this hit test.
+ */
+async function expectMenuItemOnTop(page: Page, name: string): Promise<void> {
+  const item = page.getByRole("menuitem", { name });
+  const onTop = await item.evaluate((el) => {
+    const bar = el.closest(".menu-bar");
+    if (bar && (bar.scrollTop !== 0 || bar.scrollLeft !== 0)) {
+      return false;
+    }
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+    return Boolean(hit && (hit === el || el.contains(hit)));
+  });
+  expect(onTop, `menu item "${name}" is clipped or covered`).toBe(true);
 }
 
 /**

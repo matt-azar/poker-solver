@@ -26,11 +26,11 @@
 /* Off-range hand names — smaller / muted so strategy cells dominate. */
 .range-matrix.matrix-density .matrix-cell[data-excluded="true"] .matrix-cell__label,
 .range-matrix.matrix-density .matrix-cell[data-empty="true"] .matrix-cell__label {
-  color: color-mix(in srgb, var(--muted) 55%, var(--empty-cell));
+  color: color-mix(in srgb, var(--muted) 80%, var(--empty-cell));
   font-weight: 400;
-  font-size: clamp(8px, 2cqh, 12px);
+  font-size: clamp(9px, 2cqh, 12px);
   text-shadow: none;
-  opacity: 0.78;
+  opacity: 1;
   letter-spacing: 0;
 }
 
@@ -107,6 +107,6 @@
 .range-matrix.matrix-density .matrix-cell[data-excluded="true"][data-selected="true"] .matrix-cell__label,
 .range-matrix.matrix-density .matrix-cell[data-empty="true"][data-hover="true"] .matrix-cell__label,
 .range-matrix.matrix-density .matrix-cell[data-empty="true"][data-selected="true"] .matrix-cell__label {
-  opacity: 0.95;
-  color: color-mix(in srgb, var(--muted) 80%, var(--text));
+  opacity: 1;
+  color: var(--text);
 }

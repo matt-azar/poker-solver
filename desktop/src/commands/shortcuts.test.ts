@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchShortcut } from "./shortcuts";
+import { matchShortcut, SHORTCUT_HELP } from "./shortcuts";
 
 function keyEvent(
   key: string,
@@ -34,6 +34,18 @@ describe("matchShortcut", () => {
     expect(matchShortcut(keyEvent("s"))).toBe("solve");
     expect(matchShortcut(keyEvent("S"))).toBe("solve");
     expect(matchShortcut(keyEvent("x"))).toBe("stop");
+  });
+
+  it("maps 1 / 2 / 3 to matrix modes", () => {
+    expect(matchShortcut(keyEvent("1"))).toBe("mode-strategy");
+    expect(matchShortcut(keyEvent("2"))).toBe("mode-range");
+    expect(matchShortcut(keyEvent("3"))).toBe("mode-ev");
+  });
+
+  it("lists path and matrix keys in the help rows", () => {
+    const keys = SHORTCUT_HELP.map((entry) => entry.key);
+    expect(keys).toEqual(expect.arrayContaining(["s", "1", "[", "]", "?"]));
+    expect(keys.filter((key) => key === "?")).toHaveLength(1);
   });
 
   it("ignores letter shortcuts while typing", () => {

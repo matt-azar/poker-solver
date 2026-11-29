@@ -19,6 +19,18 @@ export const DEFAULT_HELP_CHAT_LAYOUT: HelpChatWindowLayout = {
   height: 420,
 };
 
+/**
+ * First-open position: over the right rail, clear of the board, path, and
+ * Build fields on the left. A dragged position is persisted and wins.
+ */
+export function defaultHelpChatLayout(): HelpChatWindowLayout {
+  const base = { ...DEFAULT_HELP_CHAT_LAYOUT };
+  if (typeof window === "undefined" || !(window.innerWidth > 0)) {
+    return base;
+  }
+  return { ...base, x: Math.max(base.x, window.innerWidth - base.width - 24) };
+}
+
 const MIN_WIDTH = 280;
 const MIN_HEIGHT = 240;
 const MAX_WIDTH = 720;
@@ -50,15 +62,15 @@ function clampLayout(layout: HelpChatWindowLayout): HelpChatWindowLayout {
 function loadLayout(): HelpChatWindowLayout {
   try {
     if (typeof localStorage === "undefined") {
-      return { ...DEFAULT_HELP_CHAT_LAYOUT };
+      return defaultHelpChatLayout();
     }
     const raw = localStorage.getItem(HELP_CHAT_KEY);
     if (!raw) {
-      return { ...DEFAULT_HELP_CHAT_LAYOUT };
+      return defaultHelpChatLayout();
     }
     return clampLayout({ ...DEFAULT_HELP_CHAT_LAYOUT, ...JSON.parse(raw) });
   } catch {
-    return { ...DEFAULT_HELP_CHAT_LAYOUT };
+    return defaultHelpChatLayout();
   }
 }
 
@@ -95,7 +107,7 @@ function commit(
 export const useHelpChatStore = create<HelpChatState>((set, get) => ({
   layout:
     typeof localStorage === "undefined"
-      ? { ...DEFAULT_HELP_CHAT_LAYOUT }
+      ? defaultHelpChatLayout()
       : loadLayout(),
   setVisible(visible) {
     commit(set, { ...get().layout, visible });
@@ -114,7 +126,7 @@ export const useHelpChatStore = create<HelpChatState>((set, get) => ({
     commit(set, { ...get().layout, ...partial });
   },
   resetLayout() {
-    commit(set, { ...DEFAULT_HELP_CHAT_LAYOUT });
+    commit(set, defaultHelpChatLayout());
   },
 }));
 

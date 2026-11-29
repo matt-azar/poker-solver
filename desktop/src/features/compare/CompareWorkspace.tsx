@@ -4,6 +4,7 @@ import {
   studyIpcUnavailableReason,
 } from "../../engine/ipcCapabilities";
 import { compareNoteIsValid } from "../../domain/setup";
+import { useSolutionsCatalogueUi } from "../../state/solutionsCatalogueUi";
 import { useStudyStore } from "../../state/studyStore";
 import { CompareHeader } from "./CompareHeader";
 import {
@@ -21,6 +22,10 @@ export function CompareWorkspace() {
   const loadCompare = useStudyStore((s) => s.loadCompare);
   const setWorkspace = useStudyStore((s) => s.setWorkspace);
   const navigateTo = useStudyStore((s) => s.navigateTo);
+  const setLockDrawerOpen = useStudyStore((s) => s.setLockDrawerOpen);
+  const openCatalogue = useSolutionsCatalogueUi((s) => s.openCatalogue);
+  // A baseline comes from Resolve locked, which lives in Node Locking.
+  const canOpenLocks = Boolean(solutionId && currentNode?.kind === "decision");
 
   const [filter, setFilter] = useState<HandFilter>("all");
   const [sort, setSort] = useState<HandSort>("delta");
@@ -133,10 +138,46 @@ export function CompareWorkspace() {
       {missingBaseline ? (
         <div className="compare-empty" role="status">
           <h2>No baseline</h2>
+          <div className="compare-empty__actions">
+            <button
+              type="button"
+              className="toolbar-btn"
+              disabled={!canOpenLocks}
+              title={
+                !solutionId
+                  ? "Solve first"
+                  : canOpenLocks
+                    ? undefined
+                    : "Locks require a decision node"
+              }
+              onClick={() => {
+                setWorkspace("study");
+                setLockDrawerOpen(true);
+              }}
+            >
+              Node locking…
+            </button>
+          </div>
         </div>
       ) : !solutionId ? (
         <div className="compare-empty" role="status">
           <h2>No solution</h2>
+          <div className="compare-empty__actions">
+            <button
+              type="button"
+              className="toolbar-btn"
+              onClick={() => openCatalogue("open")}
+            >
+              Open solution…
+            </button>
+            <button
+              type="button"
+              className="toolbar-btn"
+              onClick={() => setWorkspace("build")}
+            >
+              Build
+            </button>
+          </div>
         </div>
       ) : !nodeId ? (
         <div className="compare-empty" role="status">

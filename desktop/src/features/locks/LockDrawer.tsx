@@ -473,56 +473,62 @@ export function LockDrawer() {
             </section>
 
             <section
-              className="lock-drawer__section lock-drawer__actions"
+              className="lock-drawer__section lock-drawer__action-groups"
               aria-label="Selection actions"
             >
-              <button
-                type="button"
-                className="toolbar-btn"
-                onClick={() => seedLockFromStrategy()}
-              >
-                Seed from strategy
-              </button>
-              <button type="button" className="toolbar-btn" onClick={() => revertLockDraft()}>
-                Revert draft
-              </button>
-              <button
-                type="button"
-                className="toolbar-btn primary"
-                onClick={() => void applyLock("node")}
-                disabled={!canApply}
-                title="Lock selected hands on this board only"
-              >
-                Lock selected
-              </button>
-              <button
-                type="button"
-                className="toolbar-btn"
-                onClick={() => void applyLock("line")}
-                disabled={!canApply}
-                title="Lock selected hands on every runout of this betting line"
-              >
-                Lock selected on line
-              </button>
-              <button
-                type="button"
-                className="toolbar-btn"
-                onClick={() => void unlockHands()}
-                disabled={lockDraft.handIndices.length === 0}
-              >
-                Unlock selected
-              </button>
-              <button
-                type="button"
-                className="toolbar-btn"
-                onClick={() => clearLockSelection()}
-                disabled={lockDraft.handIndices.length === 0}
-              >
-                Clear selection
-              </button>
-              <button type="button" className="toolbar-btn" onClick={() => selectAllCombosForLock()}>
-                Select all
-              </button>
+              <div className="lock-drawer__action-row" role="group" aria-label="Lock">
+                <button
+                  type="button"
+                  className="toolbar-btn primary"
+                  onClick={() => void applyLock("node")}
+                  disabled={!canApply}
+                  title="Lock selected hands on this board only"
+                >
+                  Lock selected
+                </button>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => void applyLock("line")}
+                  disabled={!canApply}
+                  title="Lock selected hands on every runout of this betting line"
+                >
+                  Lock selected on line
+                </button>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => void unlockHands()}
+                  disabled={lockDraft.handIndices.length === 0}
+                >
+                  Unlock selected
+                </button>
+              </div>
+              <div className="lock-drawer__action-row" role="group" aria-label="Draft">
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => seedLockFromStrategy()}
+                >
+                  Seed from strategy
+                </button>
+                <button type="button" className="toolbar-btn" onClick={() => revertLockDraft()}>
+                  Revert draft
+                </button>
+              </div>
+              <div className="lock-drawer__action-row" role="group" aria-label="Selection">
+                <button type="button" className="toolbar-btn" onClick={() => selectAllCombosForLock()}>
+                  Select all
+                </button>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => clearLockSelection()}
+                  disabled={lockDraft.handIndices.length === 0}
+                >
+                  Clear selection
+                </button>
+              </div>
             </section>
 
             <section className="lock-drawer__section" aria-label="Node lock actions">
@@ -564,7 +570,7 @@ export function LockDrawer() {
                 </button>
                 <button
                   type="button"
-                  className="toolbar-btn danger"
+                  className="toolbar-btn danger lock-drawer__destructive"
                   onClick={() => void clearAllLocks()}
                 >
                   Clear all locks
