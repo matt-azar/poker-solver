@@ -8,11 +8,11 @@ const frozen_walk = @import("../solve/frozen_walk.zig");
 
 pub const EquityError = error{ InvalidEquity, OutOfMemory, WorkLimit, InvalidWeight };
 
-/// C++ `kFullRangeTurnPairRunouts` / Study packaging ceiling.
+/// Full-range turn pair-runout count. Study node-equity ceiling.
 pub const full_range_turn_pair_runouts: u64 = 51_369_120;
-/// C++ `kDefaultMaxPairRunouts` (library / Equity Calculator default).
+/// Library and Equity Calculator default pair-runout ceiling.
 pub const default_max_pair_runouts: u64 = 1_100_000;
-/// C++ `kStudyExplorerMaxPairRunouts` (= full-range turn).
+/// Study node-equity pair-runout ceiling. Same count as a full-range turn.
 pub const study_explorer_max_pair_runouts: u64 = full_range_turn_pair_runouts;
 /// Warm FrozenCtx checkdown walks board-dead runouts only: flop C(49,2)=1176.
 pub const warm_flop_enumerated_runouts: u64 = 49 * 48 / 2;

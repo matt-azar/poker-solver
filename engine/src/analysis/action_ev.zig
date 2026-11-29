@@ -492,8 +492,8 @@ pub fn actionValuesDealByDeal(
     @memset(mass, 0);
 
     // Non-root: weight deals by opponent betting reach so facing-Bet Call EV
-    // matches C++ q_opp posterior (MATHEMATICS.md Q_i). card_mode ≠ 0 ancestors
-    // need the query's turn/river fixed (same as C++ StreetGame oracle).
+    // matches conditional Q_i in MATHEMATICS.md. card_mode ≠ 0 ancestors
+    // need the query's turn and river fixed.
     const weight_by_opp_reach = node_index != 0;
 
     var reach_mass: f64 = 0;
