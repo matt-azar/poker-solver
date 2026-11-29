@@ -30,7 +30,7 @@ Browser-only `npm run dev` does not start an engine.
 
 The Study page has three regions. Node navigation (board, betting line, action history) sits above the range matrix. A permanent right rail shows Actions and Hands. The lower dock holds Compare runouts, Equity, Categories, and Value / Bluffs. The context strip shows board, pot, stack / SPR, root, to act, and line, plus Compare runouts on a turn or river decision, Save, and Open. View can hide the lower dock, switch between one matrix and a dual range matrix, and reset the layout. That layout is stored in localStorage (`study-layout-v3`).
 
-Solve, Continue, Pause, and Stop are in the status bar. The bar shows Iter, EV, and Acc. More shows Time, ETA, Rate, Job, and Mem. Chrome is dark-only. The help overlay (`?`) lists `s` Solve, `x` Stop, `c` Continue, and `?` Toggle help. The Solve menu lists Solve (S), Continue (C), Pause, Stop (X), Calculate EV, Resolve locked, and Compare to baseline. Calculate EV requests action values for the current decision. File lists Open solution…, Save solution…, Reopen last checkpoint, Undo range, and Redo range.
+Solve, Continue, Pause, and Stop are in the status bar. The bar shows Iter, EV, and Acc. More shows Time, ETA, Rate, Job, and Mem. Chrome is dark-only. The help overlay (`?`) lists `s` Solve, `x` Stop, `c` Continue, `1` Strategy, `2` Range, `3` EV, `[` Back, `]` Forward, arrow keys to move in the matrix, `Esc` Clear selection, and `?` Toggle help. The Solve menu lists Solve (S), Continue (C), Pause, Stop (X), Calculate EV, Resolve locked, and Compare to baseline. Calculate EV requests action values for the current decision. File lists Open solution…, Save solution…, Reopen last checkpoint, Undo range, and Redo range.
 
 ## Other entries
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { matchShortcut, SHORTCUTS } from "../../commands/shortcuts";
+import { matchShortcut, SHORTCUT_HELP } from "../../commands/shortcuts";
 import {
   canExecuteCalculateEv,
   canExecuteCompareToBaseline,
@@ -84,6 +84,7 @@ export function MenuBar({
   const baselineSolutionId = useStudyStore((s) => s.baselineSolutionId);
   const setSelectedCell = useStudyStore((s) => s.setSelectedCell);
   const setHoverCell = useStudyStore((s) => s.setHoverCell);
+  const setMatrixMode = useStudyStore((s) => s.setMatrixMode);
   const lockDrawerOpen = useStudyStore((s) => s.lockDrawerOpen);
   const strategyEditDrawerOpen = useStudyStore((s) => s.strategyEditDrawerOpen);
   const settingsOpen = useSettingsStore((s) => s.settingsOpen);
@@ -135,6 +136,19 @@ export function MenuBar({
       } else if (action === "help") {
         event.preventDefault();
         onHelpOpen(!helpOpen);
+      } else if (
+        action === "mode-strategy" ||
+        action === "mode-range" ||
+        action === "mode-ev"
+      ) {
+        // Matrix modes only exist on Study; keep digits free elsewhere.
+        if (workspace !== "study" || event.shiftKey) {
+          return;
+        }
+        event.preventDefault();
+        setMatrixMode(
+          action === "mode-strategy" ? "strategy" : action === "mode-range" ? "range" : "ev",
+        );
       }
     };
     window.addEventListener("keydown", onKey);
@@ -154,6 +168,7 @@ export function MenuBar({
     setStrategyEditDrawerOpen,
     setSelectedCell,
     setHoverCell,
+    setMatrixMode,
   ]);
 
   useEffect(() => {
@@ -539,7 +554,7 @@ export function HelpOverlay({ open, onClose }: { open: boolean; onClose: () => v
       <div className="help-panel">
         <h2>Keyboard shortcuts</h2>
         <ul>
-          {SHORTCUTS.map((entry) => (
+          {SHORTCUT_HELP.map((entry) => (
             <li key={entry.key}>
               <kbd>{entry.key}</kbd> {entry.label}
             </li>

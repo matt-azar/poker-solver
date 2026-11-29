@@ -472,7 +472,7 @@ export function EquityWorkspace() {
 
         <aside className="equity-side panel">
           <div className="equity-editor-head">
-            <h2>{selected?.label ?? "Range"} editor</h2>
+            <h2>{selected?.label ?? "Range"}</h2>
             <label>
               Paint %
               <input

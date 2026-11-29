@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { groupRangesByFolder } from "../../domain/analysis";
+import { useSolutionsCatalogueUi } from "../../state/solutionsCatalogueUi";
 import { useStudyStore } from "../../state/studyStore";
 
 function formatMtime(mtime: number): string {
@@ -23,6 +24,7 @@ export function LibraryWorkspace() {
   const applyTemplate = useStudyStore((s) => s.applyTemplate);
   const applyRangePreset = useStudyStore((s) => s.applyRangePreset);
   const setWorkspace = useStudyStore((s) => s.setWorkspace);
+  const openCatalogue = useSolutionsCatalogueUi((s) => s.openCatalogue);
   const [rangeTarget, setRangeTarget] = useState<"oop" | "ip">("oop");
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -104,7 +106,16 @@ export function LibraryWorkspace() {
               <span className="library-count tabular">{libraryLists.recent.length}</span>
             </div>
             {libraryLists.recent.length === 0 ? (
-              <p className="library-empty">No recent solutions.</p>
+              <div className="library-empty">
+                <p>No recent solutions.</p>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => openCatalogue("open")}
+                >
+                  Open solution…
+                </button>
+              </div>
             ) : (
               <ul className="library-list">
                 {libraryLists.recent.map((entry) => (
@@ -138,7 +149,16 @@ export function LibraryWorkspace() {
               <span className="library-count tabular">{libraryLists.templates.length}</span>
             </div>
             {libraryLists.templates.length === 0 ? (
-              <p className="library-empty">No templates.</p>
+              <div className="library-empty">
+                <p>No templates.</p>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => setWorkspace("build")}
+                >
+                  Build
+                </button>
+              </div>
             ) : (
               <ul className="library-list">
                 {libraryLists.templates.map((entry) => (

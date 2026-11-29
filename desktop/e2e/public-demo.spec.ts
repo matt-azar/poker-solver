@@ -90,6 +90,20 @@ async function assertNoHorizontalOverflow(page: Page): Promise<void> {
   ).toBeLessThanOrEqual(1);
 }
 
+/** Phone column: the Actions rail must start below the matrix, never over it. */
+async function assertMatrixClearOfActions(page: Page): Promise<void> {
+  const gap = await page.evaluate(() => {
+    const matrix = document.querySelector(".range-matrix");
+    const rail = document.querySelector(".study-detail-panel");
+    if (!matrix || !rail) {
+      return null;
+    }
+    return rail.getBoundingClientRect().top - matrix.getBoundingClientRect().bottom;
+  });
+  expect(gap, "matrix or Actions rail missing").not.toBeNull();
+  expect(gap ?? -1, `Actions rail overlaps the matrix by ${-(gap ?? 0)}px`).toBeGreaterThanOrEqual(0);
+}
+
 /**
  * Phone layout markers from the UI sibling (`data-phone-demo`, HandInspectSheet).
  * Skip the phone-only branch when this PR is exercised without the layout tip.
@@ -119,6 +133,9 @@ test.describe("public demo (precomputed packs)", () => {
     await page.goto("/?demo=flop-explore");
     await waitForDemoNode(page, { exampleId: "flop-explore", nodeId: ROOT });
     await assertNoHorizontalOverflow(page);
+    if (mobile && (await phoneLayoutReady(page))) {
+      await assertMatrixClearOfActions(page);
+    }
 
     // Initial flop view must not download the whole tree.
     const initialPaths = [...demoGets];

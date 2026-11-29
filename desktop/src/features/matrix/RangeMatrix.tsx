@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from "react";
@@ -277,6 +278,14 @@ export function RangeMatrix() {
     return maxAbsEv(cells, currentNode, nodeValues, evDisplayBasis);
   }, [cells, currentNode, nodeValues, evDisplayBasis]);
 
+  const handleMatrixGridKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const next = matrixArrowTarget(event.key, event.target, event.currentTarget);
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
+  };
+
   const matrixAria =
     matrixMode === "range"
       ? `Hand range matrix (${RANGE_INCLUSION_MEASURE})`
@@ -336,6 +345,7 @@ export function RangeMatrix() {
           aria-label={matrixAria}
           style={gridSizeStyle}
           onMouseLeave={() => setHoverCell(null)}
+          onKeyDown={handleMatrixGridKeyDown}
         >
           {RANKS.map((rowRank, row) => (
             <MatrixRow
@@ -618,6 +628,8 @@ function MatrixRow({
             data-action-mixing={actionMixing}
             data-weight-fill={useHeightFill ? "true" : "false"}
             data-measure={measure}
+            // One tab stop for the grid; arrow keys move between cells.
+            tabIndex={row === 0 && col === 0 ? 0 : -1}
             style={
               // Height fill: CSS reads --weight-fill as the filled fraction.
               // Otherwise a solid color paints the whole button (EV / equity /
@@ -661,4 +673,46 @@ function MatrixRow({
       })}
     </>
   );
+}
+
+const MATRIX_SIDE = RANKS.length;
+
+/** Cell that an arrow / Home / End key moves focus to, or null when the key is not ours. */
+export function matrixArrowTarget(
+  key: string,
+  from: EventTarget | null,
+  grid: HTMLElement,
+): HTMLElement | null {
+  const cells = Array.from(grid.querySelectorAll<HTMLElement>(".matrix-cell"));
+  const index = from instanceof HTMLElement ? cells.indexOf(from) : -1;
+  if (index < 0) {
+    return null;
+  }
+  const row = Math.floor(index / MATRIX_SIDE);
+  const col = index % MATRIX_SIDE;
+  let nextRow = row;
+  let nextCol = col;
+  switch (key) {
+    case "ArrowUp":
+      nextRow = Math.max(0, row - 1);
+      break;
+    case "ArrowDown":
+      nextRow = Math.min(MATRIX_SIDE - 1, row + 1);
+      break;
+    case "ArrowLeft":
+      nextCol = Math.max(0, col - 1);
+      break;
+    case "ArrowRight":
+      nextCol = Math.min(MATRIX_SIDE - 1, col + 1);
+      break;
+    case "Home":
+      nextCol = 0;
+      break;
+    case "End":
+      nextCol = MATRIX_SIDE - 1;
+      break;
+    default:
+      return null;
+  }
+  return cells[nextRow * MATRIX_SIDE + nextCol] ?? null;
 }

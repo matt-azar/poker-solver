@@ -192,7 +192,16 @@ export function ComboInspector({ variant = "panel" }: ComboInspectorProps = {}) 
   const cols = shapeColumns(shape);
   // Action rows show EV or frequency; equity always has its own labeled row.
   // Phone sheet shows both freq + EV in one compact value.
-  const metricLabel = sheet ? "Freq · EV" : showEv ? "EV" : "Freq";
+  // Desktop frequency view also carries EV once this node's action values
+  // have settled; it never requests them on its own.
+  const evSettled = Boolean(
+    nodeValues &&
+      !nodeValues.pending &&
+      !nodeValues.error &&
+      (!nodeValues.node_id || nodeValues.node_id === currentNode?.node_id),
+  );
+  const combined = sheet || (showFreq && !showEv && evSettled);
+  const metricLabel = combined ? "Freq · EV" : showEv ? "EV" : "Freq";
 
   // Hands EV rows need /values; Study always-on warm usually provides them.
   // Retry only when a settled failure is left for this node.
@@ -342,7 +351,7 @@ export function ComboInspector({ variant = "panel" }: ComboInspectorProps = {}) 
                           );
                           const freq = freqByLabel.get(label) ?? 0;
                           let valueText = "—";
-                          if (sheet) {
+                          if (combined) {
                             const freqText =
                               formatFrequencyPct(freq, 0) ?? "—";
                             const evText = formatEvChip(
