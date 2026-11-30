@@ -2,7 +2,7 @@
 
 Natural-language study creation and setup edits for Hold'em Study. The assistant interprets a request, resolves standard/GTO catalogue ranges and derived quantities in application code, then applies a draft through the same `SpotDraft` path as manual edits.
 
-The primary UX is the floating **Study assistant** (menu bar **Assistant** toggle): a hideable, movable, resizable chat available on every workspace. It answers product questions and writes Build mutations (parameters, ranges, board, tree). Model-facing packs live under [`docs/ai-context/`](ai-context/README.md) and are **generated** from [`docs/ai-context/source/`](ai-context/source/) — see that README for how packs stay fresh. There is no separate Build-page Setup assistant.
+The primary UX is the floating **Study assistant** (menu bar **Assistant** toggle): a hideable, movable, resizable chat available on every workspace. The first open is on the right. A dragged position is kept. It answers product questions and writes Build mutations (parameters, ranges, board, tree). Model-facing packs live under [`docs/ai-context/`](ai-context/README.md) and are **generated** from [`docs/ai-context/source/`](ai-context/source/) — see that README for how packs stay fresh. There is no separate Build-page Setup assistant.
 
 ## What players can do
 
@@ -127,7 +127,7 @@ Without a key the script exits 0 and reports `skipped`. Ordinary `npm test` / CI
 ## Limits / unresolved
 
 - Live OpenAI field accuracy is measured by `npm run test:assistant-live` with credentials; not gated in ordinary CI (cost / nondeterminism)
-- Floating chat geometry persists; message transcript is session-only (not durable)
+- The first open is on the right. A dragged position is kept. Message transcript is session-only (not durable)
 - The assistant answers help questions, writes study-setup mutations (ranges, board, tree, stacks), and reads bounded Study evidence (node strategy, bluff candidates, selected-hand EV/equity). It does not start a solve. There is no theme toggle.
 - Tauri credential store prefers the OS keyring with legacy-file migrate-on-read; distributed products should still proxy through an authenticated backend
 - Full-draft undo covers assistant transactions; ordinary Build field edits still use range-only undo plus revision bumps
