@@ -1,6 +1,6 @@
 # Project history
 
-Holdem Study is a desktop application for solving and studying heads-up no-limit Hold’em postflop. Matt Azar led the project and used Cursor for implementation. This history covers October 26 through November 19, 2026. Dates are in US Eastern time.
+Holdem Study is a desktop application for solving and studying heads-up no-limit Hold’em postflop. Matt Azar led the project and used Cursor for implementation. This history covers October 26 through November 29, 2026. Dates are in US Eastern time.
 
 ## Timeline
 
@@ -61,6 +61,13 @@ timeline
     Nov 17 : Windows 0.1.7
     Nov 18 : Study layout : ICM on frozen CFR+
     Nov 19 : Dark-only chrome : Windows 0.1.8
+```
+
+### November 29
+
+```mermaid
+timeline
+    Nov 29 : Study keyboard shortcuts : Assistant opens on the right
 ```
 
 ## The first Hold’em solver
@@ -219,6 +226,8 @@ Later on November 18 the Study page became node navigation above the range matri
 On November 19 the chrome became dark-only. The Settings theme control and the menu theme button were removed. A stored light or system preference is dropped on read. [Dark-only chrome](https://github.com/matt-azar/poker-solver/pull/490)
 
 On November 19 the package versions moved to `0.1.8` for the Windows installer cut `v0.1.8-windows`. Desktop, Tauri, and Cargo versions are `0.1.8`. Pushing the annotated tag publishes that installer and makes it the current download. Since 0.1.7, Study gained an Equity Calculator over IPC, a Study save that omits trainer tables, dual-session Compare, flop and turn draw Categories, and the dark-only layout above. ICM terminals stay in frozen CFR+, starting stacks for the remaining field must be positive, and Continue stays off on pre-fix ICM saves. Build, Open, Save, and train share one exclusive mutation gate. [Windows 0.1.8](https://github.com/matt-azar/poker-solver/pull/493) · [Equity calculator](https://github.com/matt-azar/poker-solver/pull/439) · [Study save](https://github.com/matt-azar/poker-solver/pull/445) · [Compare](https://github.com/matt-azar/poker-solver/pull/446) · [Categories](https://github.com/matt-azar/poker-solver/pull/447) · [ICM terminals](https://github.com/matt-azar/poker-solver/pull/484) · [ICM Continue gate](https://github.com/matt-azar/poker-solver/pull/486) · [ICM stacks](https://github.com/matt-azar/poker-solver/pull/487) · [Study layout](https://github.com/matt-azar/poker-solver/pull/489) · [Dark-only chrome](https://github.com/matt-azar/poker-solver/pull/490) · [Exclusive admission](https://github.com/matt-azar/poker-solver/pull/479)
+
+On November 29 the help overlay lists `s` Solve, `x` Stop, `c` Continue, `1` Strategy, `2` Range, `3` EV, `[` Back, `]` Forward, arrow keys to move in the matrix, `Esc` Clear selection, and `?` Toggle help. Home and End move to the ends of the current matrix row and are not on the overlay. The matrix is one tab stop. Hands frequency view shows Freq · EV once that node's action values have settled. The Study assistant opens on the right the first time. A dragged position is kept. [Study keyboard and layout polish](https://github.com/matt-azar/poker-solver/pull/503)
 
 ## Current documentation
 

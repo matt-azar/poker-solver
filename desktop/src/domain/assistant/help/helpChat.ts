@@ -193,7 +193,7 @@ export class FakeHelpChatClient implements HelpChatClient {
       return {
         provider: "fake",
         message:
-          "Press ? for the shortcut list. Common ones: S solve, C continue, X stop. Shortcuts are ignored while typing in a field.",
+          "Press ? for the shortcut list: S solve, X stop, C continue, 1 Strategy, 2 Range, 3 EV, [ back, ] forward, arrow keys move in the matrix, Esc clears the selection. Home and End move along the current matrix row and are not on the overlay. Shortcuts are ignored while typing in a field.",
       };
     }
     if (/solve|pause|continue|stop/.test(q)) {

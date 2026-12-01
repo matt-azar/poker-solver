@@ -6,7 +6,7 @@ Product entry points: Zig `solver-engine` and the Study UI (`desktop/`). Living 
 
 ## In place
 
-- Study page: node navigation above the range matrix, a permanent right rail (Actions and Hands), and a lower dock. View can hide the lower dock, show a dual range matrix, and reset the layout. That layout is stored in localStorage (`study-layout-v3`). The status bar holds Solve, Continue, Pause, Stop, Iter, EV, and Acc. Chrome is dark-only
+- Study page: node navigation above the range matrix, a permanent right rail (Actions and Hands), and a lower dock. View can hide the lower dock, show a dual range matrix, and reset the layout. That layout is stored in localStorage (`study-layout-v3`). The status bar holds Solve, Continue, Pause, Stop, Iter, EV, and Acc. Chrome is dark-only. The help overlay lists `s` Solve, `x` Stop, `c` Continue, `1` Strategy, `2` Range, `3` EV, `[` Back, `]` Forward, arrow keys in the matrix, `Esc` Clear selection, and `?` Toggle help. Home and End move in the matrix and are not on the overlay. The Study assistant opens on the right the first time. A dragged position is kept
 - Shared flop, turn, and river public tree in the Zig Session
 - Conditional action EV, check-down equity (+ buckets and an OOP vs IP chart), made-hand categories on five-card boards, flop/turn draw and backdoor tags. There is no Runouts tab.
 - Stop-and-keep, pause/continue, accuracy and wall-clock stopping (Acc walls are not cutover blockers)
