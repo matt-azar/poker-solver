@@ -2,7 +2,7 @@
 
 Natural-language study creation and setup edits for Hold'em Study. The assistant interprets a request, resolves standard/GTO catalogue ranges and derived quantities in application code, then applies a draft through the same `SpotDraft` path as manual edits.
 
-The primary UX is the floating **Study assistant** (menu bar **Assistant** toggle): a hideable, movable, resizable chat available on every workspace. It answers product questions and writes Build mutations (parameters, ranges, board, tree). Model-facing packs live under [`docs/ai-context/`](ai-context/README.md) and are **generated** from [`docs/ai-context/source/`](ai-context/source/) — see that README for how packs stay fresh. There is no separate Build-page Setup assistant.
+The primary UX is the floating **Study assistant** (menu bar **Assistant** toggle): a hideable, movable, resizable chat available on every workspace. The first open is on the right. A dragged position is kept. It answers product questions and writes Build mutations (parameters, ranges, board, tree). Model-facing packs live under [`docs/ai-context/`](ai-context/README.md) and are **generated** from [`docs/ai-context/source/`](ai-context/source/) — see that README for how packs stay fresh. There is no separate Build-page Setup assistant.
 
 ## What players can do
 

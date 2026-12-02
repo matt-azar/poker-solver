@@ -52,6 +52,14 @@ describe("FakeHelpChatClient", () => {
     const reply = await client.ask({ question: "How do I pause a solve?" });
     expect(reply.message).toMatch(/Pause/i);
   });
+
+  it("lists the help-overlay keys", async () => {
+    const client = createFakeHelpChatClient();
+    const reply = await client.ask({ question: "What are the keyboard shortcuts?" });
+    expect(reply.message).toMatch(/1 Strategy/);
+    expect(reply.message).toMatch(/Home and End/);
+    expect(reply.message).not.toMatch(/board shortcut/i);
+  });
 });
 
 describe("OpenAiHelpChatClient", () => {
