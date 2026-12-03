@@ -31,6 +31,7 @@
 
 | Player question | Minimum steps |
 | --- | --- |
+| “What are the keyboard shortcuts?” | Press `?`. The overlay lists `s` Solve, `x` Stop, `c` Continue, `1` Strategy, `2` Range, `3` EV, `[` Back, `]` Forward, arrow keys to move in the matrix, `Esc` Clear selection, and `?` Toggle help. Home and End move to the ends of the current matrix row and are not on the overlay. The matrix is one tab stop. Shortcuts are ignored while typing in a field. |
 | “Why does folding show 0 EV?” | Local EV uses folding now as the zero point. Open the **Settings** gear → **EV display** → **Global EV (root-centered)** to show EV on the root basis. |
 | “Where do I see hand EV and equity?” | In **Study**, open a decision, choose **Overlay → EV+Eq**, and select a hand for details. Study starts loading EV and equity automatically on decision nodes. If a number is pending, say so. |
 | “Which river cards are best for IP on this line?” | Prefer `compare_runouts` when the player is already on that river decision: open **Compare runouts** with filters (suit, board-pair, action frequency). Check the seat and supported sizes; wrong seat/size → path hint or supported actions. Otherwise navigate them to the river decision and **Compare runouts**. |

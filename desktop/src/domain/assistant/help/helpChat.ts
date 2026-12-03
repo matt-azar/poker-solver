@@ -193,7 +193,7 @@ export class FakeHelpChatClient implements HelpChatClient {
       return {
         provider: "fake",
         message:
-          "Press ? for the shortcut list. Common ones: S solve, C continue, X stop. Shortcuts are ignored while typing in a field.",
+          "Press ? for the shortcut list. It shows s Solve, x Stop, c Continue, 1 Strategy, 2 Range, 3 EV, [ Back, ] Forward, arrow keys to move in the matrix, Esc Clear selection, and ? Toggle help. Home and End move to the ends of the current matrix row and are not on that list. The matrix is one tab stop. Shortcuts are ignored while typing in a field.",
       };
     }
     if (/solve|pause|continue|stop/.test(q)) {
@@ -207,7 +207,7 @@ export class FakeHelpChatClient implements HelpChatClient {
       return {
         provider: "fake",
         message:
-          "Workspaces: Study, Build, Equity, Compare (vs baseline), and Library (recent solutions and range templates).",
+          "Workspaces: Study, Build, Equity, Compare (vs baseline), and Library (Recent solutions, Templates, and Range presets).",
       };
     }
     if (/equity|nash|ev|accuracy/.test(q)) {
