@@ -1,6 +1,6 @@
 # Refreshing AGENT_LESSONS.md
 
-Playbook for scheduled (or manual) updates to [`AGENT_LESSONS.md`](AGENT_LESSONS.md) from recent agent / PR work.
+Playbook for manual updates to [`AGENT_LESSONS.md`](AGENT_LESSONS.md) from recent agent / PR work.
 
 ## Goal
 
@@ -8,9 +8,11 @@ Keep the lessons doc current with durable traps agents rediscover. Prefer short 
 
 ## Cadence
 
-- **Cursor Automation (preferred):** [Update docs](https://cursor.com/automations/138d322b-ddfd-11f1-ba91-f63b1661ac50) (or recreate from the prompt below at [cursor.com/automations](https://cursor.com/automations)). Repository must be attached — cron defaults otherwise run with no repo. Prefer the **product tip** branch (`main`).
-- **Also useful:** GitHub **Pull request merged** trigger on this repo with the same prompt narrowed to “only if this merge taught a new trap.”
 - Manual: any agent may follow this playbook when asked.
+- Prefer the **product tip** branch (`main`).
+- Optional: a one-off agent run with the prompt below when a merge taught a new trap.
+
+There is **no** scheduled Cursor Automation for this refresh.
 
 ## Sources to mine
 
@@ -28,7 +30,7 @@ Keep the lessons doc current with durable traps agents rediscover. Prefer short 
 
 Do **not** change `LICENSE`. Do **not** mark roadmap rows done from a lessons refresh alone.
 
-## Automation prompt (paste into Cursor Automations)
+## Prompt (paste into a one-off agent when needed)
 
 ```text
 Repository: matt-azar/poker-solver (single repo). Open a PR only when AGENT_LESSONS.md (and digest files if needed) actually change.

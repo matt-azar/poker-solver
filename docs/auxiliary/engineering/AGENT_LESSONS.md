@@ -74,8 +74,7 @@ Packaged Study talks to Zig over **typed IPC** (protocol 2, inherited stdin/stdo
 | Trap | Symptom | Do / Don't |
 | --- | --- | --- |
 | HTTP fallthrough while IPC is active | `Engine unreachable: Failed to fetch` after a healthy sidecar spawn (#288) | **Don't** `fetch("")` from Library/Study when IPC transport is selected. |
-| Public demo on GitHub Pages | Blank shell or `/demo/…` 404 under `matt-azar.github.io/poker-solver/` | Deploy `dist-public-demo` with `PUBLIC_DEMO_BASE=/poker-solver/`; pack fetches must honor Vite `BASE_URL` (`withBase`). Private `?preview=` QA stays a separate entry. One-time: Pages source = GitHub Actions. |
-| River-beta live browser vs demo/Tauri | Agents wire `?river-beta=1` into public-demo builds or assume Tauri pipes | Keep three entries **separate**: precomputed `?demo=` / Pages, private `?preview=`, and live river-beta (`services/river-beta/` + `?river-beta=1`). Public demo builds must never arm river-beta. Each visitor gets an **isolated** Zig sidecar via the Python service. The frames are typed IPC. Turn and flop live solving stay out of that service (#415/#416/#422). |
+| River-beta live browser vs preview/Tauri | Agents wire `?river-beta=1` into private QA or assume Tauri pipes | Keep entries **separate**: private `?preview=`, and live river-beta (`services/river-beta/` + `?river-beta=1`). Each visitor gets an **isolated** Zig sidecar via the Python service. The frames are typed IPC. Turn and flop live solving stay out of that service (#415/#416/#422). |
 | River-beta session reaped / degraded | Banner stuck; Solve after idle; `ensureEngine` “succeeds” while disconnected | Treat only `connected` as success; reconnect when degraded. On `no_session`, show Session lost + **Reconnect** (fresh isolated sidecar + auto-solve). Service-down boots still mount the banner for Retry. Surface idle remaining / bounds summary from the service (#422). |
 | Library needs live pipes | Templates/ranges fail until solve works | Serve templates/ranges via **Tauri FS** (`library_*`) without requiring a healthy engine session (#288, #289) |
 | Console PE under GUI shell | Blank console; closing it kills the sidecar and bricks Study (#290) | Link `solver-engine` with Windows **GUI subsystem**; pass `CREATE_NO_WINDOW` on spawn as defense in depth. Keep CLI tools Console. |
@@ -460,7 +459,7 @@ Cross-cutting invariants (ROADMAP §5): card removal, pair-conditional chance, z
 
 ## 7. Keeping this doc fresh
 
-- Durable scheduled refresh: Cursor Automation [Update docs](https://cursor.com/automations/138d322b-ddfd-11f1-ba91-f63b1661ac50) plus the paste-ready prompt in [`AGENT_LESSONS_REFRESH.md`](AGENT_LESSONS_REFRESH.md). Prefer the **product tip** base (`main`).
+- Manual refresh playbook: [`AGENT_LESSONS_REFRESH.md`](AGENT_LESSONS_REFRESH.md). Prefer the **product tip** base (`main`). There is no scheduled Cursor Automation for this.
 - When a PR fixes an agent-rediscovered trap, add a short **Do/Don't** here in the same PR when practical.
 - Update the short digest in `.cursor/rules/parallel-agents.mdc` and root `AGENTS.md` whenever a new trap belongs in every agent’s always-on context.
 
@@ -482,4 +481,4 @@ Cross-cutting invariants (ROADMAP §5): card removal, pair-conditional chance, z
 | Zig release / cutover gates | `docs/auxiliary/engineering/ZIG_RELEASE_GATES.md` |
 | Milestones / gates | `docs/auxiliary/planning/ROADMAP.md`, `docs/auxiliary/planning/FEATURE_PARITY.md` |
 | Testing / benches | `docs/auxiliary/engineering/TESTING.md`, `benchmarks/study/README.md` |
-| Lessons refresh automation | `docs/auxiliary/engineering/AGENT_LESSONS_REFRESH.md` |
+| Lessons refresh playbook | `docs/auxiliary/engineering/AGENT_LESSONS_REFRESH.md` |

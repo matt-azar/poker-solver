@@ -96,17 +96,8 @@ function squareMass(square: ComboBreakdownSquare): number | null {
   return square.present ? 1 : null;
 }
 
-type ComboInspectorProps = {
-  /**
-   * Phone demo bottom sheet: always surface freqs + action EV (weights stay
-   * in the paint fill). Desktop detail rail keeps Overlay-driven metrics.
-   */
-  variant?: "panel" | "sheet";
-};
-
 /** Hands list for the hovered/selected 169-cell in the Study detail panel. */
-export function ComboInspector({ variant = "panel" }: ComboInspectorProps = {}) {
-  const sheet = variant === "sheet";
+export function ComboInspector() {
   const currentNode = useStudyStore((s) => s.currentNode);
   const solutionId = useStudyStore((s) => s.solutionId);
   const nodeValues = useStudyStore((s) => s.nodeValues);
@@ -185,22 +176,21 @@ export function ComboInspector({ variant = "panel" }: ComboInspectorProps = {}) 
   );
   const toCall = Number(currentNode?.to_call ?? 0);
   const overlay = displayPrefs.cellOverlay;
-  const showEv = sheet || overlay === "ev" || overlay === "both";
-  const showEq = !sheet && (overlay === "equity" || overlay === "both");
-  const showFreq = sheet || overlay === "none" || overlay === "equity";
+  const showEv = overlay === "ev" || overlay === "both";
+  const showEq = overlay === "equity" || overlay === "both";
+  const showFreq = overlay === "none" || overlay === "equity";
   const shape = cell ? cellShape(cell.row, cell.col) : "pair";
   const cols = shapeColumns(shape);
   // Action rows show EV or frequency; equity always has its own labeled row.
-  // Phone sheet shows both freq + EV in one compact value.
-  // Desktop frequency view also carries EV once this node's action values
-  // have settled; it never requests them on its own.
+  // Frequency view also carries EV once this node's action values have
+  // settled; it never requests them on its own.
   const evSettled = Boolean(
     nodeValues &&
       !nodeValues.pending &&
       !nodeValues.error &&
       (!nodeValues.node_id || nodeValues.node_id === currentNode?.node_id),
   );
-  const combined = sheet || (showFreq && !showEv && evSettled);
+  const combined = showFreq && !showEv && evSettled;
   const metricLabel = combined ? "Freq · EV" : showEv ? "EV" : "Freq";
 
   // Hands EV rows need /values; Study always-on warm usually provides them.
@@ -392,7 +382,7 @@ export function ComboInspector({ variant = "panel" }: ComboInspectorProps = {}) 
               );
             })}
           </div>
-          {pinned && !sheet ? (
+          {pinned ? (
             <div className="combo-inspector__unpin">
               <button
                 type="button"

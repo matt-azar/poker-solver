@@ -40,7 +40,6 @@ import {
   type MatrixMode,
   type NodePayload,
 } from "../../domain/types";
-import { usePhoneDemoLayout } from "../../demo/phoneLayout";
 import { clampDockHeight } from "../../state/layoutStore";
 import { useSettingsStore } from "../../state/settingsStore";
 import { useStudyStore } from "../../state/studyStore";
@@ -207,20 +206,18 @@ export function RangeMatrix() {
   const lowerDockOpen = useStudyStore((s) => s.layout.lowerDock);
   const lowerDockHeight = useStudyStore((s) => s.layout.lowerDockHeight);
   const setLayout = useStudyStore((s) => s.setLayout);
-  const phoneDemo = usePhoneDemoLayout();
   // Single Study grid fills the left column; CSS grid owns the rail split.
   // A user width / aspect box would leave the empty gutter Matt circled.
-  const fillStage = !phoneDemo && !dualRange;
+  const fillStage = !dualRange;
   const userWidth =
     !fillStage &&
-    !phoneDemo &&
     typeof matrixWidth === "number" &&
     matrixWidth > 0
       ? matrixWidth
       : null;
   const stageRef = useRef<HTMLDivElement>(null);
-  // Phone / dual-range: square. Single: fill stage (ratio 0).
-  const aspectRatio = phoneDemo || dualRange ? 1 : 0;
+  // Dual-range: square. Single: fill stage (ratio 0).
+  const aspectRatio = dualRange ? 1 : 0;
   const size = useMeasuredAspectSize(stageRef, aspectRatio);
 
   const onResizePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -371,7 +368,7 @@ export function RangeMatrix() {
         </div>
       </div>
       {/* Column split is CSS grid (study-columns); no in-matrix width handle. */}
-      {phoneDemo || fillStage ? null : (
+      {fillStage ? null : (
         <div
           className="resize-handle resize-handle--vertical range-matrix__resize"
           style={

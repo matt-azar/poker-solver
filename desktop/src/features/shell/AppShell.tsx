@@ -3,12 +3,6 @@
  * Global colors/type: styles/tokens.css. Shell grid: styles/layout.css (.app-shell*).
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { DemoBanner } from "../../demo/DemoBanner";
-import {
-  syncPublicDemoDocumentAttrs,
-  usePhoneDemoLayout,
-  usePublicDemoActive,
-} from "../../demo/phoneLayout";
 import { useHelpChatStore } from "../../state/assistantWindowStore";
 import { useSettingsStore } from "../../state/settingsStore";
 import { useSolutionsCatalogueUi } from "../../state/solutionsCatalogueUi";
@@ -45,22 +39,10 @@ export function AppShell() {
   const catalogueMode = useSolutionsCatalogueUi((s) => s.mode);
   const closeCatalogue = useSolutionsCatalogueUi((s) => s.closeCatalogue);
   const [helpOpen, setHelpOpen] = useState(false);
-  const demoActive = usePublicDemoActive();
-  const phoneDemo = usePhoneDemoLayout();
 
   useEffect(() => {
     applyDocumentTheme("dark");
   }, []);
-
-  useEffect(() => {
-    syncPublicDemoDocumentAttrs({
-      demoActive,
-      phoneLayout: phoneDemo,
-    });
-    return () => {
-      syncPublicDemoDocumentAttrs({ demoActive: false, phoneLayout: false });
-    };
-  }, [demoActive, phoneDemo]);
 
   useEffect(() => {
     setEvDisplayBasis(settings.evDisplayBasis);
@@ -109,42 +91,33 @@ export function AppShell() {
   }
 
   return (
-    <div
-      className="app-shell"
-      data-public-demo={demoActive ? "true" : "false"}
-      data-phone-demo={phoneDemo ? "true" : "false"}
-    >
-      <DemoBanner />
+    <div className="app-shell">
       <RiverBetaBanner />
       <PreviewBanner />
-      {phoneDemo ? null : (
-        <MenuBar
-          workspace={workspace}
-          onWorkspace={(id: WorkspaceId) => setWorkspace(id)}
-          helpOpen={helpOpen}
-          onHelpOpen={setHelpOpen}
-          assistantOpen={assistantOpen}
-          onAssistantToggle={toggleAssistant}
-        />
-      )}
+      <MenuBar
+        workspace={workspace}
+        onWorkspace={(id: WorkspaceId) => setWorkspace(id)}
+        helpOpen={helpOpen}
+        onHelpOpen={setHelpOpen}
+        assistantOpen={assistantOpen}
+        onAssistantToggle={toggleAssistant}
+      />
       <div className="app-body">{body}</div>
-      {phoneDemo ? null : (
-        <StatusBar
-          message={message}
-          connection={connection}
-          phase={phase}
-          status={status}
-          onReconnect={() => {
-            void reconnectEngine();
-          }}
-          onReopenLastCheckpoint={() => {
-            void reopenCheckpoint();
-          }}
-        />
-      )}
+      <StatusBar
+        message={message}
+        connection={connection}
+        phase={phase}
+        status={status}
+        onReconnect={() => {
+          void reconnectEngine();
+        }}
+        onReopenLastCheckpoint={() => {
+          void reopenCheckpoint();
+        }}
+      />
       <HelpOverlay open={helpOpen} onClose={() => setHelpOpen(false)} />
       <SettingsDialog />
-      {phoneDemo ? null : <StudyAssistantWindow />}
+      <StudyAssistantWindow />
       {catalogueMode ? (
         <div
           className="catalogue-modal-overlay"

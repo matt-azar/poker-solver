@@ -36,9 +36,8 @@ Solve, Continue, Pause, and Stop are in the status bar. The bar shows Iter, EV, 
 
 | Entry | How to open it |
 | --- | --- |
-| Public demo | Precomputed packs. `cd desktop && npm run build:public-demo`, then `npm run preview:public-demo`. Local URL `http://127.0.0.1:4173/?demo=flop-explore`. Pages: `https://matt-azar.github.io/poker-solver/?demo=flop-explore`. Details: `desktop/src/demo/README.md`. |
 | River beta | Live river solves, five-card boards only. `python3 services/river-beta/run.py --host 127.0.0.1 --port 8787` and `http://127.0.0.1:5173/?river-beta=1`. Details: `services/river-beta/README.md`. |
-| Private QA | `cd desktop && npm run preview:scenario`, then `?preview=`. Separate from the public demo. |
+| Private QA | `cd desktop && npm run preview:scenario`, then `?preview=`. Separate from river-beta. |
 
 ## Capability map
 

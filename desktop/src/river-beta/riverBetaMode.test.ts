@@ -210,13 +210,11 @@ describe("river beta mode", () => {
   it("parseRiverBetaSearch recognizes ?river-beta=1", () => {
     expect(parseRiverBetaSearch("?river-beta=1")).toBe(true);
     expect(parseRiverBetaSearch("?river-beta=true")).toBe(true);
-    expect(parseRiverBetaSearch("?demo=flop-explore")).toBe(false);
     expect(parseRiverBetaSearch("?preview=node-locking")).toBe(false);
   });
 
-  it("isBrowserRiverBetaMode is separate from demo/preview", () => {
+  it("isBrowserRiverBetaMode is separate from preview", () => {
     expect(isBrowserRiverBetaMode("?river-beta=1")).toBe(true);
-    expect(isBrowserRiverBetaMode("?demo=flop-explore")).toBe(false);
     expect(isBrowserRiverBetaMode("?preview=node-locking")).toBe(false);
   });
 
