@@ -7,7 +7,7 @@ Tauri `bundle.externalBin` lists:
 | `binaries/solver-engine` | Zig typed-IPC Study sidecar (`solver-engine` / `.exe`) |
 
 Packaged Study uses inherited-pipe IPC to `solver-engine` (protocol 2).
-`npm run dev` starts the UI. The Tauri shell starts `solver-engine`.
+`npm run dev` starts Vite. `npm run tauri dev` starts the Tauri shell, which starts `solver-engine`.
 
 ## Naming (required by Tauri)
 
