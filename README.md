@@ -8,10 +8,6 @@ Flop, turn, and river share one public betting tree. Convergence is an equilibri
 
 Study is Zig typed IPC.
 
-## Live demo
-
-**[Hold’em Study (public demo)](https://matt-azar.github.io/poker-solver/?demo=flop-explore)** — browse a precomputed flop solution on GitHub Pages (no local install).
-
 ## Windows installer
 
 Download the unsigned NSIS setup from the [latest GitHub Release](https://github.com/matt-azar/poker-solver/releases/latest) (current cut: `v0.1.8-windows`):
@@ -46,6 +42,9 @@ Limited **river** live browser beta (isolated sessions over typed IPC): see
 five cards. Turn and flop stay out of that service until its per-session CPU
 and RSS numbers are reviewed.
 
+Private QA is `?preview=` via `npm run preview:scenario`. It is a separate
+entry from river-beta.
+
 Portable study jobs (`holdem-study-job/1`) are shared by Build **Export job** / **Import job** and `holdem-study-cli`:
 
 ```sh
@@ -58,11 +57,6 @@ zig build
 ```
 
 `from-hh` reads a five-card `hand-history 1` file. Details: [`configs/examples/study-jobs/README.md`](configs/examples/study-jobs/README.md).
-
-Precomputed public demo (browse only): [live Pages link](https://matt-azar.github.io/poker-solver/?demo=flop-explore)
-above; details in [`desktop/src/demo/README.md`](desktop/src/demo/README.md)
-(repo Pages source must be GitHub Actions). Private QA is `?preview=` via
-`npm run preview:scenario`. It is a separate entry.
 
 ## Requirements
 

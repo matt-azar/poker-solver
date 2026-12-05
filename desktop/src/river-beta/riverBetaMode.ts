@@ -1,6 +1,6 @@
 /**
  * Limited river live-solving beta — browser entry separate from
- * precomputed `?demo=` and private QA `?preview=`.
+ * private QA `?preview=`.
  *
  * Expansion: session lifecycle UX — published bounds, idle remaining,
  * boot/solve errors, and reconnect after idle reap / service loss.
@@ -11,7 +11,6 @@ import {
   setIpcTransport,
   setNoEngineTransport,
 } from "../engine/transport";
-import { isPublicDemoBuild } from "../demo/demoMode";
 import {
   RiverBetaApi,
   RiverBetaApiError,
@@ -71,8 +70,6 @@ export function parseRiverBetaSearch(search: string): boolean {
 export function isBrowserRiverBetaMode(
   search: string = typeof window !== "undefined" ? window.location.search : "",
 ): boolean {
-  // Public static demo never arms live solving.
-  if (isPublicDemoBuild()) return false;
   return parseRiverBetaSearch(search);
 }
 

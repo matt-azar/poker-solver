@@ -5,7 +5,6 @@ Each visitor gets an isolated Zig `solver-engine` session (typed IPC).
 
 **Separate** from:
 
-- Precomputed public demo: `?demo=…` / `npm run build:public-demo`
 - Private QA preview: `?preview=node-locking` / `npm run preview:scenario`
 - Windows desktop: Tauri inherited-pipe IPC (unchanged)
 
@@ -32,7 +31,6 @@ Optional: `VITE_RIVER_BETA_URL=http://127.0.0.1:8787` (default).
   isolated sidecar + auto-solve). Service-down boots still mount the banner
   with Retry.
 - Progress / results flow through the existing `EngineClient` IPC path.
-- Public demo builds (`VITE_PUBLIC_DEMO`) never arm this entry.
 
 ## Out of scope
 

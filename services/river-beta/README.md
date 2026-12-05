@@ -3,9 +3,8 @@
 HTTPS-capable service that gives each visitor an **isolated** Zig
 `solver-engine` session over **typed IPC** (protocol 2). River boards only.
 
-This is **not** the precomputed public demo (`?demo=…` / `build:public-demo`)
-and **not** the private QA preview (`?preview=…`). The thin browser client is
-`desktop/src/river-beta/` (`?river-beta=1`). Windows desktop Study stays on
+This is **not** the private QA preview (`?preview=…`). The thin browser client
+is `desktop/src/river-beta/` (`?river-beta=1`). Windows desktop Study stays on
 Tauri inherited-pipe IPC.
 
 ## Requirements
@@ -130,7 +129,6 @@ sidecar + optional auto-solve). Turn/flop remain out of scope.
 ## Out of scope
 
 - **Turn / flop** live solving (board ≠ 5 cards)
-- Precomputed public demo packs / deploy
 - Private QA fixture failure simulation
 - Windows Tauri product path changes
 - A second engine process beside `solver-engine`

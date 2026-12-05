@@ -1,12 +1,6 @@
 /** Tauri engine sidecar helpers — no-ops / soft-fail in the browser. */
 
 import { invoke } from "@tauri-apps/api/core";
-import {
-  getActiveDemoConfig,
-  installBrowserDemoTransport,
-  isBrowserDemoMode,
-  isPublicDemoBuild,
-} from "../demo/demoMode";
 import { engineClient } from "../engine/client";
 import {
   ensureSolverEngineIpc,
@@ -38,33 +32,17 @@ export type EnsureEngineResult =
 
 /**
  * Packaged Study uses Zig `solver-engine` typed IPC only.
- * Browser / Vite-dev without Tauri cannot reach the engine — unless a
- * public precomputed demo (`?demo=…` / `VITE_PUBLIC_DEMO`), the limited
- * river live-solving beta (`?river-beta=1`), or a private recorded-fixture
- * preview (`?preview=…`) is selected.
+ * Browser / Vite-dev without Tauri cannot reach the engine — unless the
+ * limited river live-solving beta (`?river-beta=1`) or a private recorded-
+ * fixture preview (`?preview=…`) is selected.
  *
- * Public demo, river beta, and private QA stay separate entry points: the
- * public build never arms preview failure-simulation or live river beta.
+ * River beta and private QA stay separate entry points.
  */
 export async function ensureEngine(): Promise<EnsureEngineResult> {
   if (!isTauriRuntime()) {
-    // Public demo first — never mix private QA failure simulation into it.
-    if (isBrowserDemoMode()) {
-      const demo =
-        getActiveDemoConfig() ?? (await installBrowserDemoTransport());
-      if (demo) {
-        engineClient.setBaseUrl(null);
-        const transport = getActiveTransport();
-        return {
-          ok: true,
-          status: transport.kind === "ipc" ? transport.label : demo.exampleId,
-          transport,
-        };
-      }
-    }
-    // Limited river live beta (HTTPS → isolated solver-engine IPC). Not in
-    // the public precomputed demo build; turn/flop remain out of scope.
-    if (!isPublicDemoBuild() && isBrowserRiverBetaMode()) {
+    // Limited river live beta (HTTPS → isolated solver-engine IPC).
+    // Turn/flop remain out of scope.
+    if (isBrowserRiverBetaMode()) {
       try {
         const existing = getActiveRiverBetaConfig();
         const beta =
@@ -105,7 +83,7 @@ export async function ensureEngine(): Promise<EnsureEngineResult> {
         };
       }
     }
-    if (!isPublicDemoBuild() && isBrowserPreviewMode()) {
+    if (isBrowserPreviewMode()) {
       // First boot installs; Reconnect re-arms (clears dropped-connection).
       const preview = getActivePreviewConfig()
         ? rearmBrowserPreviewTransport()

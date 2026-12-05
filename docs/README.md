@@ -23,7 +23,6 @@ Start with architecture, then streets + mathematics for how a solve runs.
 | [EXPLORER.md](EXPLORER.md) | `solver-engine` protocol 2 frames |
 | [STUDY_SETUP_ASSISTANT.md](STUDY_SETUP_ASSISTANT.md) | Floating Study assistant |
 | [ai-context/](ai-context/README.md) | Model-facing context packs (imported by the desktop app) |
-| [../desktop/src/demo/README.md](../desktop/src/demo/README.md) | Precomputed public Study demo |
 | [../services/river-beta/README.md](../services/river-beta/README.md) | Limited live river browser beta |
 
 Product entry: Zig `solver-engine` and `desktop/`. Installer and packaging notes are in DESKTOP_UI.

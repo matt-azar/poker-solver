@@ -18,11 +18,9 @@ import {
   hasAlternateDeals,
   isLegalDeckCell,
   isMissingDeckCell,
-  isUnrecordedDeckCell,
   type DealStreet,
   type DeckCell,
 } from "../../domain/cards";
-import { getActiveDemoSession } from "../../demo/demoMode";
 import { useStudyStore } from "../../state/studyStore";
 import { PlayingCard } from "../cards/PlayingCard";
 import "../../styles/cards.css";
@@ -67,17 +65,7 @@ export function CardPicker({
 
   // Prefer the armed deal-chance ancestor so options load without leaving the line.
   const dealNode = boardChangeChanceNode ?? currentNode;
-  const recordedChildIds = useMemo(() => {
-    const session = getActiveDemoSession();
-    if (!session || !dealNode?.node_id) {
-      return null;
-    }
-    return session.recordedChildIdsForChance(dealNode.node_id);
-  }, [dealNode?.node_id]);
-  const options = useMemo(
-    () => chanceCardOptions(dealNode, recordedChildIds),
-    [dealNode, recordedChildIds],
-  );
+  const options = useMemo(() => chanceCardOptions(dealNode), [dealNode]);
   const grid = useMemo(
     () => fullDeckGrid(options, dealNode?.board),
     [options, dealNode?.board],
@@ -216,7 +204,6 @@ export function CardPicker({
                 const index = rowIndex * CARD_RANKS.length + colIndex;
                 const cell = grid[index]!;
                 const legal = isLegalDeckCell(cell);
-                const unrecorded = isUnrecordedDeckCell(cell);
                 const focused = index === focusIndex;
                 const selected = selectedCard === cell.card || focused;
                 return (
@@ -228,17 +215,14 @@ export function CardPicker({
                     data-suit={suit}
                     data-blocked={cell.blocked ? "true" : "false"}
                     data-missing={isMissingDeckCell(cell) ? "true" : "false"}
-                    data-unrecorded={unrecorded ? "true" : "false"}
                     data-focused={focused ? "true" : "false"}
                     disabled={!legal}
                     aria-label={`${cell.card}${
                       cell.blocked
                         ? " board blocker"
-                        : unrecorded
-                          ? " not recorded in this demo"
-                          : isMissingDeckCell(cell)
-                            ? " unavailable"
-                            : ""
+                        : isMissingDeckCell(cell)
+                          ? " unavailable"
+                          : ""
                     }`}
                     onClick={() => selectCell(cell)}
                     onFocus={() => setFocusIndex(index)}

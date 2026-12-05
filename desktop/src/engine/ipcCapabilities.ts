@@ -14,21 +14,18 @@
 import { isTauriRuntime } from "../platform";
 import { getActiveTransport, isIpcTransport } from "./transport";
 
-/** Public demo precomputed packs refuse live train / equity jobs. */
-export const PRECOMPUTED_SIDECAR = "precomputed-pack";
-
-/** True when Solve / Equity Calculate should stay disabled (browse-only transport). */
+/** True when Solve / Equity Calculate should stay enabled. */
 export function transportAllowsLiveSolve(): boolean {
   const active = getActiveTransport();
   if (active.kind !== "ipc") {
     // Browser/Vitest without a fixture still exercises Solve handlers in unit tests.
     return !isTauriRuntime();
   }
-  return active.sidecar !== PRECOMPUTED_SIDECAR;
+  return true;
 }
 
 export function transportLiveSolveUnavailableReason(): string {
-  return "Public demo is precomputed — live solving requires the Windows app.";
+  return "Live solving requires the Windows app (solver-engine).";
 }
 
 export function transportAllowsEquityCalculator(): boolean {

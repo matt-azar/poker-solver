@@ -55,7 +55,6 @@
    * Cursor-minimal: thin menubar/status + compact Study context. */
   --menubar-h: 28px;
   --tabs-h: 24px;
-  --demo-banner-h: 22px; /* Public-demo strip; folded into one slim row */
   --context-h: 36px; /* Study context strip (board / pot / stacks) */
   --statusbar-h: 28px;
   --history-h: 48px; /* Default action-history height before user resize */
