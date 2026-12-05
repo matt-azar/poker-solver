@@ -273,7 +273,7 @@ Hands / Eq overlay: wire acting-seat equity (not an empty `Map`); look up via no
 Street text: omit empty size lists; chip sizes as `20c`; nonnegative = pot fraction.  
 `street-config-check <file>` parses a file and prints board length, pot, and stack. Iterations, accuracy, and the train thread cap stay off the document and go out through host `solve`.
 
-`holdem-study-cli` commands are `plan`, `solve`, and `from-hh`. They read `holdem-study-job/1` JSON. Build **Export job** / **Import job** use that same JSON. `from-hh` accepts a five-card `hand-history 1` file. Import rejects `first-to-act` other than 0. `solve` spawns an isolated `solver-engine`.
+`holdem-study-cli` commands are `plan`, `solve`, and `from-hh`. They read `holdem-study-job/1` JSON. Build **Export job** / **Import job** use that same JSON. `from-hh` accepts a five-card `hand-history 1` file. Build Import rejects `first-to-act` other than 0. The CLI accepts the field. `solve` spawns an isolated `solver-engine`.
 
 **Don't:** Invent JSON street configs, revive `river-config 1`, or put iteration caps inside `street-config 1`. Don't invent a second job schema.
 
