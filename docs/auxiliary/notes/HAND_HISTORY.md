@@ -4,7 +4,7 @@
 
 `holdem-study-cli from-hh` reads a five-card document and writes a reviewable `holdem-study-job/1` file. A board that is not five cards is rejected.
 
-`format_hand_history` writes one document from a `HandHistoryRecord`. `parse_hand_history` reads it. Formatting a parsed document produces the same text.
+`parseHandHistory` in `desktop/src/domain/studyJob/handHistory.ts` reads a document into a `HandHistoryRecord`. `parse` in `cli/src/holdem_study_cli/hand_history.zig` reads the same text into a `Record`. `from-hh` and `riverJobFromHandHistory` turn a five-card document into a `holdem-study-job/1` job.
 
 ## Fields
 
