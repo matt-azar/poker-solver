@@ -99,7 +99,7 @@ Checked spots:
 
 On `Ah Kd 7c 4s`, queens versus jacks, check-only, the solver's value matches an independent average over the 44 rivers. The Nash gap is 0. Two in-position hands that share the out-of-position hand share that player's turn information set and, on a river card in neither hand, the river information set as well.
 
-On `Kh Kd 7c 4s`, `AhAd` versus `2c3d` wins every river. Check-down is worth +50. With one pot-sized all-in and no raises, CFR+ at 400 iterations reached 50.0016209123 with Nash gap 0.00187032418952. The gap at 20 iterations was 0.714285714286.
+On `Kh Kd 7c 4s`, `AhAd` versus `3d2c` wins every river. Check-down is worth +50 and the Nash gap is 0. `configs/street_default.txt` is that board with one pot-sized bet. CFR+ at 20 iterations reached 50.6138885879 with Nash gap 0.714287237062. At 400 iterations it reached 50.0016203147 with Nash gap 0.00186954556651. Those pins are in `engine/src/solve/turn_pot_bet_rematch_test.zig`. An older StreetGame reference printed 50.0016209123 and Nash gap 0.00187032418952 at 400 iterations. That pair is not the current frozen-walk result.
 
 On the flop `Ah Kd 7c`, queens versus jacks, check-only, the value matches the average over all 1,980 turn-and-river runouts: 41.6161616162. The gap is 0.
 

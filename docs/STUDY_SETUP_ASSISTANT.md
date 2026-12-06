@@ -10,7 +10,7 @@ From the menu bar **Assistant** window:
 
 - Prepare a CO vs BB SRP (and similar) study from a matching catalogue entry keyed by pot type, rake structure, positions, and stacks
 - Change the board, flop bet sizes, or duplicate a setup at another stack
-- See provenance and conflicts in chat; conflict-free proposals auto-write to Build
+- See provenance and conflicts in chat. A narrow conflict-free edit writes immediately and shows Keep and Undo. A broad setup stays unapplied until Keep
 - Undo one applied assistant transaction
 - Keep using manual Build controls if the provider fails
 
