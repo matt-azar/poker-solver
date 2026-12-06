@@ -1,6 +1,6 @@
 # Project history
 
-Holdem Study is a desktop application for solving and studying heads-up no-limit Hold’em postflop. Matt Azar led the project and used Cursor for implementation. This history covers October 26 through November 29, 2026. Dates are in US Eastern time.
+Holdem Study is a desktop application for solving and studying heads-up no-limit Hold’em postflop. Matt Azar led the project and used Cursor for implementation. This history covers October 26 through December 5, 2026. Dates are in US Eastern time.
 
 ## Timeline
 
@@ -51,7 +51,7 @@ timeline
     Nov 13 : Zig Windows 0.1.5 : Debug capture suite : IPC hang fixes : Async Rust IPC stack
 ```
 
-### November 14–29
+### November 14–December 5
 
 ```mermaid
 timeline
@@ -62,6 +62,7 @@ timeline
     Nov 18 : Study layout : ICM on frozen CFR+
     Nov 19 : Dark-only chrome : Windows 0.1.8
     Nov 29 : Help overlay keys : Matrix Home and End : Assistant opens on the right
+    Dec 5 : Public demo removed
 ```
 
 ## The first Hold’em solver
@@ -207,7 +208,7 @@ November 14 published `v0.1.6-windows`. The package version in that cut was 0.1.
 
 ## After the 0.1.6 Windows cut
 
-On November 15 the repository published a precomputed public Study demo on GitHub Pages and a limited five-card river browser beta. Neither replaces the Windows Tauri app. [Public demo](https://github.com/matt-azar/poker-solver/pull/414) · [River beta](https://github.com/matt-azar/poker-solver/pull/415)
+On November 15 the repository published a precomputed public Study demo on GitHub Pages and a limited five-card river browser beta. On December 5 the public demo, its GitHub Pages workflow, and its packs were removed. The river beta remains. It does not replace the Windows Tauri app. [Public demo](https://github.com/matt-azar/poker-solver/pull/414) · [River beta](https://github.com/matt-azar/poker-solver/pull/415) · [Demo removal](https://github.com/matt-azar/poker-solver/pull/511)
 
 On November 16, `holdem-study-job/1` became the shared job file for Build and `holdem-study-cli` (`plan`, `solve`, `from-hh`). `from-hh` reads a five-card `hand-history 1` document. Settings shows CFR+ only. The Build preview tree and its decision branches start collapsed. [Study job CLI](https://github.com/matt-azar/poker-solver/pull/428) · [Settings CFR+](https://github.com/matt-azar/poker-solver/pull/433) · [Collapsed preview](https://github.com/matt-azar/poker-solver/pull/434)
 
