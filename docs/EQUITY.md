@@ -50,16 +50,7 @@ Per combo, `showdownEquity` divides that combo's win, tie, and loss sums by `com
 
 A bad pair-showdown weight is `InvalidWeight`. The multiway calculator returns `InvalidWeight` or `NumericalRange` when a scaled weight or a finished equity is not a finite `f64`.
 
-A single opponent weight of `1e308` is representable and is accepted.
-
-Rounding `1 + 1e-18` to `1` is ordinary double-precision behavior. On `Kh Kd 7c 4s`, OOP `AhAd,9c9d`, IP `AhAc:1,2c3d:epsilon`:
-
-| Epsilon | `AhAd` equity | `AhAd` compatible mass | `AhAc` | `AhAc` compatible mass |
-| --- | ---: | ---: | --- | ---: |
-| `1e-12` | 1 | `9.9999999999999998e-13` | defined | 1 |
-| `1e-18` | 1 | `1.0000000000000001e-18` | defined | 1 |
-
-`AhAc` stays in the result because it is compatible with `9c9d`. `2c3d` has compatible mass 2. For `1e-18`, `9c9d`'s own mass prints as 1 because `1 + 1e-18` rounds to 1. For `1e-12`, that mass prints as `1.0000000000010001`.
+A single opponent weight of `1e308` is representable and is accepted. Compatible mass is the direct sum of opponent input weights. A weight small enough that `1 + weight` rounds to 1 in `f64` remains its own term in that sum.
 
 ## Tests
 
