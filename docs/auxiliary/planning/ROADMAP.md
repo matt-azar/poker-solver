@@ -22,7 +22,7 @@ Flop, turn, and river are one betting tree (two, one, or zero cards left) in the
 
 Also landed on the Zig Study path: conditional action EV; stop-and-keep / pause / continue; PSOL v4; check-down equity (+ buckets); made-hand categories; node locks + strategy edits; dual-session Compare (baseline snapshot on resolve-locked); pot rake; ICM and path incentives on the terminal when configured; Windows NSIS Study installer (Zig sidecar only); flop/turn draw and backdoor tags in Study. The trainer is CFR+. Compact saves, a durable batch queue, trainer packs, and preflop are still open. No head-to-head Pio performance or solution-quality equivalence. Acc / time-to-Accuracy walls are not cutover blockers.
 
-Full-range check-down measures whether a large tree fits. Timed betting fixtures and pinned raw-table comparisons stay under the protocol that produced them. Assertion counts and sanitizer notes: [TESTING.md](../engineering/TESTING.md), [BENCHMARKS.md](../engineering/BENCHMARKS.md).
+Full-range check-down measures whether a large tree fits. Timed betting fixtures and pinned raw-table comparisons stay under the protocol that produced them. Current checks: [TESTING.md](../engineering/TESTING.md), [BENCHMARKS.md](../engineering/BENCHMARKS.md). CI has no sanitizer jobs.
 
 ## 3. Feature coverage ledger
 
@@ -53,11 +53,11 @@ The audit must also inspect small utilities: standalone equity calculator, prefl
 
 ### M0 — Preserve the baseline and make publication atomic
 
-The publication exception-safety fix is in the session. CI pins, the parity ledger, and the reference-product workflow in this milestone are still open.
+The publication exception-safety fix is in the session. `zig.yml` runs the Zig build and tests on Linux and Windows. Desktop tests run in `ci.yml`. The parity ledger is [FEATURE_PARITY.md](FEATURE_PARITY.md). A hands-on audit of a pinned Pio installation is still open. CI has no sanitizer jobs.
 
 Implement the already specified exception-safety fix: construct potentially throwing completed-status data before committing result ownership or terminal phase. Test throwing publication callbacks on both acceptance and cancellation paths. Preserve stop-before-publication, stop-after-completion, stale-job handling, retirement-before-replacement, and reader lifetime rules.
 
-Pin compiler/build, configuration hashes, test fixtures, metric conventions, and benchmark protocols. Establish CI for Windows Release and Linux Release, plus targeted sanitizer jobs on supported hosts. Report skipped tests explicitly. Begin the parity ledger and record a short reference-product workflow for each feature family.
+Pin compiler/build, configuration hashes, test fixtures, metric conventions, and benchmark protocols. Linux and Windows Zig CI and the parity ledger exist. Desktop tests run in `ci.yml`. Targeted sanitizer jobs are still absent. Report skipped tests explicitly. A short reference-product workflow for each feature family is still open.
 
 **Gate:** publication failure exposes no result; current numerical/UI/session tests pass.
 
@@ -223,7 +223,7 @@ Choose explicit release service-level targets after measuring a representative c
 
 Main path: M0 → M1 → M2 → M3 → M4 → M5. Performance M6 runs as a separately reviewed stream after M0; five-card production already shares the street tree — scale that one kernel. M7 needs M1/M4 and scenario persistence. M8 needs the numerical contract and payoff refactor. M9 needs stable configurations, analysis and saves. M10 depends on M5/M6; M11 depends on M1/M2/M5; M12 depends on demonstrated M6 scale plus M5/M9. M13 is continuous, with a final audit after required features land.
 
-Landed and tested (not a completed M2 or Pio parity claim): check-down equity + buckets with study band filtering and an OOP vs IP chart, the Equity Calculator, five-card made-hand categories, flop/turn draw/backdoor categories, nested range folders, stop-and-keep, PSOL v4 with Save modes Study and Continue, solution-catalogue folders, Library recent solutions, dual-session Compare, Compare runouts, dark-only chrome, street-config templates, named range presets, street-first node locks, and `holdem-study-cli from-hh`. Still ahead: compact saves, multi-flop reports, a durable queue, trainer packs, preflop. M3 visual line editor + plan-memory dry-run, M7 free-form strategy editing, and M8 CategoryTag / dual-utility incentives landed on this track.
+Landed and tested (not a completed M2 or Pio parity claim): check-down equity + buckets with study band filtering and an OOP vs IP chart, the Equity Calculator, five-card made-hand categories, flop/turn draw/backdoor categories, nested range folders, stop-and-keep, PSOL v4 with Save modes Study and Continue, solution-catalogue folders, Library recent solutions, dual-session Compare, Compare runouts, dark-only chrome, street-config templates, named range presets, street-first node locks, and `holdem-study-cli from-hh`. Still ahead: compact saves, multi-flop reports, a durable queue, trainer packs, preflop. M3 visual line editor + plan-memory dry-run, M7 free-form strategy editing, and M8 `category_tag` / dual-utility incentives landed on this track.
 
 Per milestone: small specification, invariants and failure modes, reviewable commits, relevant checks, user-workflow demo, ledger update with evidence. Keep accepted tests. Rerun a historical campaign when the solver behavior it checks has changed.
 
