@@ -1,8 +1,8 @@
 //! Turn pot-bet formal rematch vs tip C++ StreetBatch/frozen on `configs/street_default.txt`.
 //! Dig 2026-11-12: tip `origin/zig-rewrite` @ `7ea8945` + rebuilt C++ `street_solver` (g++ Release).
-//! Zig frozen ↔ tip C++ frozen/public-tree batch match to printed precision; StreetGame
-//! `--reference` still carries the older docs/STREETS.md pin (50.0016209123) — not the
-//! production batch path this residual closes.
+//! Zig frozen ↔ tip C++ frozen/public-tree batch match to printed precision.
+//! An older StreetGame `--reference` oracle printed 50.0016209123 / gap 0.00187032418952.
+//! That oracle is not this production batch path.
 const std = @import("std");
 const compile_mod = @import("../game/compile.zig");
 const street_config = @import("../game/street_config.zig");
@@ -82,7 +82,7 @@ test "turn pot-bet frozen 400-iter value/gap/strategy pins vs tip C++ StreetBatc
     const eval = try frozen_walk.evaluatePublishedFrozen(std.testing.allocator, game, published.average);
 
     // tip C++ frozen (= public-tree batch on this lock): u0 50.0016203147, gap 0.00186954556651
-    // (StreetGame --reference docs pin 50.0016209123 / 0.00187032418952 is a separate oracle.)
+    // Older StreetGame --reference oracle: 50.0016209123 / 0.00187032418952.
     try std.testing.expectApproxEqAbs(@as(f64, 50.0016203147), eval.u0, 1e-9);
     try std.testing.expectApproxEqAbs(@as(f64, 0.00186954556651), eval.nash_gap, 1e-9);
     try std.testing.expectApproxEqAbs(@as(f64, 0.000934772783257), eval.accuracy, 1e-9);
