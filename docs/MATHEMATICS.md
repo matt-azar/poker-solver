@@ -26,7 +26,8 @@ A turn tree adds one chance node after turn betting: the river, uniform over rem
 
 Checked cases:
 
-- `Kh Kd 7c 4s`, aces against `2c3d`: check-down +50; CFR+ at 400 iterations reached 50.0016209123 with Nash gap 0.00187032418952.
+- `Kh Kd 7c 4s`, `AhAd` against `3d2c`, empty bet lists: check-down +50, Nash gap 0.
+- Same board and hands in `configs/street_default.txt` (pot 100, stack 100, OOP bet 1, OOP raise 1): frozen CFR+ at 20 iterations reports player-0 value 50.6138885879 and Nash gap 0.714287237062. At 400 iterations it reports 50.0016203147 and Nash gap 0.00186954556651.
 - `Ah Kd 7c`, queens against jacks: check-down over 1,980 runouts is 41.6161616162; the solver matches with Nash gap 0.
 
 ## Vanilla CFR
@@ -89,9 +90,9 @@ A player's average is accumulated only on that player's traversal. Vanilla CFR u
 
 Linear CFR uses the vanilla schedule: one traversal updates both players. On iteration \(t\), starting at 1, the new regret and the average-strategy contribution are both multiplied by \(t\). Regrets are not floored. See [HUNL.md](auxiliary/reference/HUNL.md).
 
-Fixed DCFR(α=1.5, β=0, γ=2) uses alternating frozen passes like CFR+, keeps signed regrets, discounts the updating player's full row once after the pass with \(t^{1.5}/(t^{1.5}+1)\) on positives and \(0.5\) on non-positives, and averages with weight \(t^2\). DCFR requires the frozen pass on the public tree. See [STREETS.md](STREETS.md).
+Fixed DCFR(α=1.5, β=0, γ=2) uses alternating frozen passes like CFR+, keeps signed regrets, discounts the updating player's full row once after the pass with \(t^{1.5}/(t^{1.5}+1)\) on positives and \(0.5\) on non-positives, and averages with weight \(t^2\). The host does not train vanilla CFR, linear CFR, or DCFR.
 
-The public tree uses the same updates. Deals visit in joint-distribution order. Own-reach averaging uses the acting player's reach. Because a river information set is exactly one private hand plus one public history, a single bottom-up pass that maximizes player 0's chips and minimizes them for player 1 (ties to the lower action index) matches deepest-first best response.
+The public tree trains with the CFR+ update above. Deals visit in joint-distribution order. Own-reach averaging uses the acting player's reach. Because a river information set is exactly one private hand plus one public history, a single bottom-up pass that maximizes player 0's chips and minimizes them for player 1 (ties to the lower action index) matches deepest-first best response.
 
 ## Best response and Nash gap
 
@@ -104,7 +105,7 @@ With \(\bar\sigma_{-i}\) frozen, player \(i\)'s best response maximizes that pla
 
 Under zero-sum chip EV, \(u_0+u_1=0\), so this equals \(u_0(\mathrm{BR}_0)+u_1(\mathrm{BR}_1)\). With rake, ICM, or incentives the absolute-sum form is a different number. Production evaluation uses the shared gains form (`engine/src/analysis/evaluation.zig` and frozen `response_walk`). It is zero at Nash when neither seat has a profitable deviation. **Accuracy** (Pio exploitability) is the average of the two unilateral gains, \(\mathrm{NashConv}/2\). Accuracy stopping uses Accuracy / pot by default. An absolute chip target is a separate unit. When ICM or incentives are active, a modeled-utility target is not a chip-pot percentage. Acc and time-to-Accuracy walls are not merge gates on `main`.
 
-One checked river toy: pot 100, one all-in, aces or fives against kings. Equilibrium value for OOP is +25 (aces always bet, fives bet 1/2, kings call 1/2). CFR+ at 4,000 iterations reached 24.9999102275; Nash gap fell from 2.45089917903 at 40 iterations to 0.196997733488.
+One checked river toy: pot 100, one all-in, aces or fives against kings. Equilibrium value for OOP is +25 (aces always bet, fives bet 1/2, kings call 1/2). See [RIVER.md](RIVER.md).
 
 ## Conditional action values
 
