@@ -83,7 +83,7 @@ Board `Js 8h 3h`, pot 100, effective stack 500. OOP is `JJ+` plus suited broadwa
 
 Useful because flop information sets are stored on later-card runouts. One size plus one raise is the first practical betting abstraction, and the two-tone jack flop makes flush completion part of the later streets.
 
-The flop and turn reference configs set shared bet and raise lists. They do not set per-street bet or raise lists. An empty per-street raise list uses the shared raise list. It does not copy that street's bet list. Per-street raise keys are `oop-flop-raises`, `oop-turn-raises`, `oop-river-raises`, and the IP twins.
+The flop and turn reference configs (`flop_srp_one_size`, `turn_srp_river_betting`) set shared bet and raise lists. They do not set per-street bet or raise lists. `flop_srp_two_sizes` sets `oop-flop-bets` and `ip-flop-bets` to `0.333333` and `0.75`. Later streets in that file still use the shared `0.5` bet. An empty per-street raise list uses the shared raise list. It does not copy that street's bet list. Per-street raise keys are `oop-flop-raises`, `oop-turn-raises`, `oop-river-raises`, and the IP twins.
 
 ## Diagnostics
 
