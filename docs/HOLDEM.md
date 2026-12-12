@@ -39,7 +39,7 @@ There are `C(52, 2) = 1,326` unordered private hands. For card ids `a < b` the i
 a * (103 - a) / 2 + (b - a - 1)
 ```
 
-`combo_text` prints the higher rank first (`AhKd`).
+`comboText` in `engine/src/poker/range.zig` prints the higher rank first (`AhKd`).
 
 ## Ranges
 
