@@ -8,6 +8,6 @@ the case file. Solve controls for a live run go through host `solve` or `gate-be
 | --- | --- |
 | `turn_srp_river_betting.txt` | `turn_srp_river_betting`, `turn_srp_river_betting_to_target` |
 | `flop_srp_one_size.txt` | `flop_srp_one_size` |
-| `flop_srp_two_sizes.txt` | `flop_srp_two_sizes` (D12: openings ⅓ + ¾ pot only) |
+| `flop_srp_two_sizes.txt` | `flop_srp_two_sizes` (D12: flop openings `0.333333` and `0.75`; later streets use the shared `0.5` bet) |
 | `smoke_timeout_flop.txt` | `smoke_timeout` |
 | `smoke_resource_flop.txt` | `smoke_resource` |
