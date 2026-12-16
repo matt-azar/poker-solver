@@ -27,7 +27,7 @@ stay bounded and store-recorded — they are not a green-check gate in this file
 
 - `flop_srp_one_size` — existing Study / parity fixture
 - `flop_srp_two_sizes` — same tree with both players’ flop opening bets set to
-  **⅓ pot** and **¾ pot** only
+  `0.333333` and `0.75`. Later streets keep the shared `0.5` bet.
 
 Fixture assets live under `benchmarks/study/`. Memory plans use host `plan_memory`.
 
