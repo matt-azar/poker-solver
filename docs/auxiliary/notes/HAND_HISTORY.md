@@ -1,10 +1,10 @@
-# Hand history export
+# Hand history
 
-`hand-history 1` is a versioned text document for one heads-up played hand. It is the export contract for a future self-play fill. It is not a Monte-Carlo trainer, pack loader, or session-statistics report.
+`hand-history 1` is a versioned text document for one heads-up played hand. A future self-play fill would write this text. It is not a Monte-Carlo trainer, pack loader, or session-statistics report.
 
 `holdem-study-cli from-hh` reads a five-card document and writes a reviewable `holdem-study-job/1` file. A board that is not five cards is rejected.
 
-`format_hand_history` writes one document from a `HandHistoryRecord`. `parse_hand_history` reads it. Formatting a parsed document produces the same text.
+The desktop reader is `parseHandHistory` in `desktop/src/domain/studyJob/handHistory.ts`. The Zig reader is `parse` in `cli/src/holdem_study_cli/hand_history.zig`. It returns a `Record`. Both functions read `hand-history 1` text. There is no writer.
 
 ## Fields
 

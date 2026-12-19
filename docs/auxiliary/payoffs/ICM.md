@@ -4,7 +4,7 @@ Malmuth-Harville ICM calculator, heads-up chip→ICM payoff adapter, and optiona
 
 ## Algorithm
 
-`icm_equities(stacks, payouts)` returns each player's expected prize under
+`icmEquities` in `engine/src/poker/icm.zig` returns each player's expected prize under
 classic recursive ICM:
 
 1. Let `T` be the sum of nonnegative stacks. Player `i` finishes first with
