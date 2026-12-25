@@ -12,14 +12,12 @@ targets them. Matching rules stack by summing their deltas.
 
 | Kind | Match |
 | --- | --- |
-| `ActionLabelMatch` | `rule.key` equals `context.action_label` (standalone API), or the edge's compact token / display chip label on the solve path |
-| `CategoryTag` | `rule.key` appears in `context.tags` / edge tags |
+| `action_label_match` | `rule.key` equals `context.action_label` (standalone API), or the edge's compact token / display chip label on the solve path |
+| `category_tag` | `rule.key` appears in `context.tags` / edge tags |
 
 A rule also requires `rule.player == context.player` (the acting seat). On a
-match, `apply_incentives` returns a copy of the base payoff with
-`utility[rule.player] += rule.delta`.
-
-`IncentiveTable` owns a list of rules and forwards to `apply_incentives`.
+match, `applyIncentives` in `engine/src/poker/incentives.zig` returns a copy of
+the base payoff with `utility[rule.player] += rule.delta`.
 
 ## Examples
 
@@ -47,11 +45,11 @@ edge-tag 1 f give_up
 
 `street-config 1` lines are the live format.
 
-Preferred ActionLabelMatch keys are the compact tokens also used by tree edits
+Preferred `action_label_match` keys are the compact tokens also used by tree edits
 (`f`, `c`, `call`, `b100`, `r200`, …); display chip labels (`Fold`, `Bet 100`, …)
 also match on the solve path.
 
-### How CategoryTag tags are assigned
+### How `category_tag` tags are assigned
 
 Solve-path edges are public betting actions. Category tags are **not** inferred
 from hand strength in this milestone. Configure them explicitly:
@@ -64,7 +62,7 @@ from hand strength in this milestone. Configure them explicitly:
 3. `incentive tag PLAYER KEY DELTA` then fires when `KEY` appears on that edge's
    tag list and the acting seat equals `PLAYER`.
 
-Without an `edge-tag` (or equivalent tags on the edge), CategoryTag rules never
+Without an `edge-tag` (or equivalent tags on the edge), `category_tag` rules never
 match on the solve path. Combo / draw category auto-tagging remains ahead.
 
 ## Solve path
@@ -92,5 +90,6 @@ Host status reports `player0_expected_utility`, `p1_best_response` (player 0 bes
 ## Config / GUI
 
 Incentives and edge tags round-trip in `street-config 1` text.
-Omit both, or send empty arrays, for the chip and ICM path. Desktop Study Build
-exposes matching text fields. Each line uses the same spelling as street-config.
+Omit both, or send empty arrays, for the chip and ICM path. Settings has
+**Incentives** and **Edge tags** text fields. Each line uses the same spelling
+as street-config.
