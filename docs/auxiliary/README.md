@@ -8,7 +8,7 @@ Supporting material outside the main CFR+ workflow and Study UI docs. Prefer the
 | [engineering/](engineering/) | Testing, benchmarks, agent lessons |
 | [payoffs/](payoffs/) | Rake, ICM, action-label incentives |
 | [reference/](reference/) | HUNL abstraction limits and research notes |
-| [notes/](notes/) | Hand-history export contract; historical river-integration note |
+| [notes/](notes/) | Hand-history text format; historical river-integration note |
 
 ## Index
 
