@@ -51,5 +51,5 @@ Give the applicable reason and one next action:
 
 ## Credentials / AI
 
-- OpenAI required in the product UI for the Study assistant. Keys may live in Tauri app-config secrets or browser `localStorage` demos — never bundled.
+- OpenAI required in the product UI for the Study assistant. The packaged app stores the key in the OS credential store (service `holdem-study`). Browser development can use the `localStorage` key `holdem-study-openai-key`. Keys are never bundled.
 - Distributed products should use a backend proxy.
