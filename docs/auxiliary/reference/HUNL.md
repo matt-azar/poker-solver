@@ -20,9 +20,9 @@ The production solver finds an equilibrium of a finite bet-size tree: a river, t
 
 **Storage and threads.** The Zig compile path charges bytes it requests from its allocator against `memory_mib` (default 1024). `allocated_bytes` is that live total. `estimated_peak_bytes` is the labeled plan from `plan_memory` (`app/src/plan_preview.zig`). `TrainingState` keeps three `f32` arrays (`regret`, `strategy_sum`, `sigma`). That is 12 bytes per hand-action entry while training. Publish adds a separate average buffer. Process RSS is reported separately when the OS provides it. The frozen pass can split the first future public card across 1 to 64 threads. One thread is the default. The host then caps threads with `WorkerBudget`. Extra worker scratch and the card-result buffer are charged to the budget. Native thread stacks sit outside the budget. Evaluation stays on the caller. Current checks: [BENCHMARKS.md](../engineering/BENCHMARKS.md).
 
-## Linear CFR (reference measurement)
+## Linear CFR
 
 Linear CFR uses the same regret-matching rule as vanilla CFR. On iteration `t` (starting at 1) it multiplies both the new regret and the average-strategy contribution by `t`. Regrets stay signed. Both players update in one traversal. CFR+ floors only the updating player after that player's pass, weights only the average strategy by `t`, and alternates who updates.
 
-Linear CFR on a tiny river tree is deterministic, differs from vanilla CFR at the same iteration count, and can record a negative cumulative regret.
+The host trains CFR+.
 
