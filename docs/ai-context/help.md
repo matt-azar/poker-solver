@@ -58,7 +58,7 @@ Give the applicable reason and one next action:
 
 ## Credentials / AI
 
-- OpenAI required in the product UI for the Study assistant. Keys may live in Tauri app-config secrets or browser `localStorage` demos — never bundled.
+- OpenAI required in the product UI for the Study assistant. The packaged app stores the key in the OS credential store (service `holdem-study`). Browser development can use the `localStorage` key `holdem-study-openai-key`. Keys are never bundled.
 - Distributed products should use a backend proxy.
 
 ## Product surface (mounted UI)
@@ -99,13 +99,13 @@ Not mounted as Build form controls (but still draft fields the assistant may wri
 
 ### Settings (Solve section)
 
-Settings opens from the menu-bar gear (aria-label **Settings**). **Algorithm** is a read-only CFR+ field. Opening Settings sets the draft algorithm to `cfr_plus`. Other fields: samples, threads, memory MiB, solution path, incentives, edge tags, ICM stacks/payouts. **EV display** options are **Local EV (Fold = 0)** and **Global EV (root-centered)**. **Bet size labels** options are Pot tag + chips, Pot tag only, and Chips only. Buttons are **Reset to fast** and **Reset display defaults**. Chrome is dark-only (no theme/light toggle). The host trains CFR+. PSOL saves store the CFR+ algorithm byte.
+Settings opens from the menu-bar gear (aria-label **Settings**). **Algorithm** is a read-only CFR+ field. Opening Settings sets the draft algorithm to `cfr_plus`. Other fields: samples, threads, memory MiB, solution path, **Incentives**, and **Edge tags**. **Use ICM** shows **ICM stacks** and **ICM payouts**. **EV display** options are **Local EV (Fold = 0)** and **Global EV (root-centered)**. **Bet size labels** options are Pot tag + chips, Pot tag only, and Chips only. Buttons are **Reset to fast** and **Reset display defaults**. Chrome is dark-only (no theme/light toggle). The host trains CFR+. PSOL saves store the CFR+ algorithm byte.
 
 ### Study / other
 
 - Study: node navigation (board, line, action history) above the range matrix; permanent right rail with Actions and Hands (frequency view shows Freq · EV once that node's values have settled); **Overlay → EV+Eq** among overlays; lower analysis dock (**Compare runouts**, **Equity**, **Categories**, **Value / Bluffs**). Equity is the histogram, band filter, and the OOP vs IP chart. There is no Runouts tab. Chrome is dark-only. Solve, Continue, Pause, and Stop are in the status bar (Iter, EV, Acc; More holds Time, ETA, Rate, Job, Mem). The context strip shows board, pot, stack / SPR, root, to act, line, Compare runouts on a turn or river decision, Save, and Open.
 - **Compare runouts** ranks cards on the current betting line from a river (or other) decision — check the displayed seat before reading the numbers. The assistant can open this report with card filters and frequency ranking via `compare_runouts`; clicks and **Open in Study** use the same navigation as a manual report click and stay bound to the send-time solution/policy.
-- **Value / Bluffs** lists betting candidates. Size toggles keep combos that use the selected size and show that size's frequency. Equity mode is **At this node** or **After call** (for each combo, equity on the Call child of that combo's highest-frequency enabled size). The table shows 50 rows and can load more. Assistant bluff candidates use node equity.
+- **Value / Bluffs** lists betting candidates. Size toggles keep combos that use the selected size and show that size's frequency. Equity mode is **At this node** or **After call** (for each combo, equity on the Call child of that combo's highest-frequency enabled size). The table shows 50 rows. **Show more** loads the next 50. Assistant bluff candidates use node equity.
 - The floating Study assistant binds evidence to the **send-time** Study decision (solution, published policy revision, node, selected hand). Strategy / bluff / hand tools reuse the analysis scheduler and do **not** change Study selection. `compare_runouts` is the exception that opens Compare runouts with filters. The assistant never starts Solve.
 - Solve, Pause, Continue, and Stop are in the status bar and the Solve menu. The Solve menu also lists Calculate EV, Resolve locked, and Compare to baseline. The help overlay (`?`) lists `s` Solve, `x` Stop, `c` Continue, `1` Strategy, `2` Range, `3` EV, `[` Back, `]` Forward, arrow keys to move in the matrix, `Esc` Clear selection, and `?` Toggle help. Home and End move to the ends of the current matrix row and are not on the overlay. The matrix is one tab stop. Letter shortcuts are ignored while typing in a field.
 - File lists Open solution…, Save solution…, Reopen last checkpoint, Undo range, and Redo range. Save and Open use the in-app solutions catalogue with user folders (OS file picker is secondary Browse disk). Library lists Recent solutions, Templates, and Range presets.
