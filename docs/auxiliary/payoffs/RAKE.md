@@ -13,7 +13,7 @@ cap means uncapped. Invalid values fail validation.
 
 ## Collection
 
-`collect(pot_chips, rake)` is the house take from the terminal pot
+`collectRake(pot_chips, rake)` in `engine/src/poker/payoff.zig` is the house take from the terminal pot
 `initial_pot + contrib0 + contrib1` before winner attribution:
 
 1. Compute `floor(rate * pot_chips)` in whole chips.
