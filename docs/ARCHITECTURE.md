@@ -26,7 +26,7 @@ Flop, turn, and river share one public betting tree. Board length is 3, 4, or 5.
 
 ## Players and chance
 
-Player 0 is out of position. Player 1 is in position. Utilities are net chips. With zero rake they sum to zero. Chance deals ordered hand pairs from the joint range, then later board cards when any remain.
+Player 0 holds the `oop-range`. Player 1 holds the `ip-range`. `first-to-act` is 0 or 1 and selects who opens the street. The default is 0. Utilities are net chips. With zero rake they sum to zero. Chance deals ordered hand pairs from the joint range, then later board cards when any remain.
 
 ## Storage
 
