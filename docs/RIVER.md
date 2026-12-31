@@ -4,7 +4,7 @@ One no-limit betting street on a fixed five-card board. Equilibrium of the confi
 
 Five-card Study solves go through Zig `solver-engine` IPC, on the same Session path as flop and turn. See [STREETS.md](STREETS.md) and [DESKTOP_UI.md](DESKTOP_UI.md).
 
-Chance is the ordered hand distribution from [HOLDEM.md](HOLDEM.md). Player 0 is out of position. Player 1 is in position. A hand pair is legal only when the four private cards and the board are disjoint. Deals are deterministic.
+Chance is the ordered hand distribution from [HOLDEM.md](HOLDEM.md). Player 0 holds the `oop-range`. Player 1 holds the `ip-range`. `first-to-act` selects who opens the street. The default is 0. A hand pair is legal only when the four private cards and the board are disjoint. Deals are deterministic.
 
 ## Chips
 
@@ -50,6 +50,6 @@ Check-down is worth +50 with aces and -50 with fives. A fold to the all-in wins 
 The Nash gap is NashConv, the sum of unilateral BR gains
 `(u0(BR0)-u0(σ̄)) + (u1(BR1)-u1(σ̄))`. Under zero-sum chips that equals
 `u0(BR0) + u1(BR1)`. Pio Accuracy (the stop metric) is NashConv/2.
-The default unit is a pot fraction. Player 0 is out of position.
+The default unit is a pot fraction. Player 0 holds the `oop-range`.
 
 Host `solve` accepts `time_limit` and `accuracy` (pot fraction). Status JSON includes `time_limit_reached`. Saves are PSOL v4.

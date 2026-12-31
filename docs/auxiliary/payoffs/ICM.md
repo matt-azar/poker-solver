@@ -4,7 +4,7 @@ Malmuth-Harville ICM calculator, heads-up chip→ICM payoff adapter, and optiona
 
 ## Algorithm
 
-`icm_equities(stacks, payouts)` returns each player's expected prize under
+`icmEquities` in `engine/src/poker/icm.zig` returns each player's expected prize under
 classic recursive ICM:
 
 1. Let `T` be the sum of nonnegative stacks. Player `i` finishes first with
@@ -66,7 +66,7 @@ prize via post-hand equity.
 non-empty. Empty or omitted stacks leave the chip/rake path unchanged.
 Malmuth-Harville pins live under `engine/src/poker/icm_rematch_test.zig`.
 
-Study Settings has an ICM switch. With it on, the draft requires at least two
+Study Settings has a **Use ICM** checkbox. With it on, the draft requires at least two
 positive stacks and writes `icm-stacks` / `icm-payouts` into `street-config 1`.
 Compile validates those arrays (`IcmConfig.validate` /
 `validateStartingStacks` in `engine/src/poker/icm.zig`). Empty stacks leave
