@@ -28,7 +28,7 @@ Live OpenAI interpretation eval (skipped without a key; **not** part of ordinary
 HOLDEM_STUDY_OPENAI_KEY=sk-... npm run test:assistant-live
 ```
 
-## Setup assistant notes
+## Study assistant notes
 
 - Range charts: Build → **Catalogue** (seat×action tree). See `configs/range-profiles/README.md`. Equity → **Import JSON** loads an equity scenario, not a range profile.
 - OpenAI credentials: prefer Tauri `assistant_secret_*` (OS keyring; legacy `assistant_secrets.json` migrate-on-read) in the packaged app. Browser dev may use `holdem-study-openai-key` in localStorage. Never commit keys. A distributed product should use an authenticated backend proxy.
