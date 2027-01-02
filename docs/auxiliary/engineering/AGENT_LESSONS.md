@@ -270,7 +270,7 @@ Hands / Eq overlay: wire acting-seat equity (not an empty `Map`); look up via no
 | Five-card spots | `street-config 1` | `configs/street_default.txt` |
 
 Street text: omit empty size lists; chip sizes as `20c`; nonnegative = pot fraction.  
-`street-config-check <file>` parses a file and prints board length, pot, and stack. Iterations, accuracy, and the train thread cap stay off the document and go out through host `solve`.
+`street-config-check <file>` parses a file and prints `ok board_len=… pot_tenths=… stack_tenths=… bytes=…`. Pot and stack are integer tenths of a chip (`pot 100` prints `pot_tenths=1000`). `bytes` is the length of the formatted document. Iterations and accuracy stay off the document and go out through host `solve`. `threads` on the document is the requested frozen-pass count. The host caps that count with `WorkerBudget`.
 
 `holdem-study-cli` commands are `plan`, `solve`, and `from-hh`. They read `holdem-study-job/1` JSON. Build **Export job** / **Import job** use that same JSON. `from-hh` accepts a five-card `hand-history 1` file. Import rejects `first-to-act` other than 0. `solve` spawns an isolated `solver-engine`.
 
